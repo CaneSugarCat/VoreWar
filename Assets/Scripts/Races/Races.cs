@@ -161,6 +161,7 @@
     static internal Cherub Cherub = new Cherub();
     static internal Seraph Seraph = new Seraph();
     static internal BlackWidow BlackWidow = new BlackWidow();
+    static internal Kimber Kimber = new Kimber();
 
 
     static internal DefaultRaceData GetRace(Unit unit)
@@ -410,8 +411,8 @@
                 return Centaur;
             case Race.FeralSlime:
                 return FeralSlime;
-            case Race.Olivia:
-                return Olivia;
+            case Race.Kimber:
+                return Kimber;
             case Race.MainlandElves:
                 return MainlandElves;
             case Race.ViraeUltimae:

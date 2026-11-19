@@ -510,9 +510,18 @@ public class UnitCustomizer
                 buttons[(int)ButtonTypes.MouthType].Label.text = "Helmet";
                 buttons[(int)ButtonTypes.HairStyle].Label.text = "Custom livery (for Sharks)";
                 break;
-            case Race.Olivia:
-                buttons[(int)ButtonTypes.BodyAccessoryType].Label.text = "Top";
-                buttons[(int)ButtonTypes.BodyAccentTypes1].Label.text = "Pants";
+            case Race.Kimber:
+                buttons[(int)ButtonTypes.Skintone].gameObject.SetActive(false);
+                buttons[(int)ButtonTypes.HairColor].gameObject.SetActive(false);
+                buttons[(int)ButtonTypes.BodyAccessoryType].Label.text = "Body Pattern Type";
+                buttons[(int)ButtonTypes.BodyAccentTypes1].Label.text = "Dick Type";
+                buttons[(int)ButtonTypes.BodyAccentTypes2].Label.text = "Male Body Type";
+                buttons[(int)ButtonTypes.BodyAccentTypes3].Label.text = "Chest Fluff Toggle";
+                buttons[(int)ButtonTypes.BodyAccentTypes4].Label.text = "Eyelash Toggle";
+                buttons[(int)ButtonTypes.BodyAccentTypes5].Label.text = "Wounds Toggle";
+                buttons[(int)ButtonTypes.BodyAccessoryColor].Label.text = "Fur Color Toggle";
+                buttons[(int)ButtonTypes.FurTypes].Label.text = "NSFW Toggle";
+                buttons[(int)ButtonTypes.ClothingExtraType1].Label.text = "Belly Piercing";
                 break;
             case Race.Renamon:
                 buttons[(int)ButtonTypes.ClothingExtraType1].Label.text = "Gloves";

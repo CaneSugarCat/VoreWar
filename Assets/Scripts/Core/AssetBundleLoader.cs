@@ -301,6 +301,9 @@ public class AssetBundleLoader
         SpriteDictionary.Konane = specialmercBundle.LoadAssetWithSubAssets<Sprite>("Konane");
         SpriteDictionary.Cherub = specialmercBundle.LoadAssetWithSubAssets<Sprite>("Cherub");
         SpriteDictionary.Seraph = specialmercBundle.LoadAssetWithSubAssets<Sprite>("Seraph");
+        SpriteDictionary.KimberBody = specialmercBundle.LoadAssetWithSubAssets<Sprite>("KimberBody");
+        SpriteDictionary.KimberClothes = specialmercBundle.LoadAssetWithSubAssets<Sprite>("KimberClothes");
+        SpriteDictionary.KimberLightningboltSilhouettes = specialmercBundle.LoadAssetWithSubAssets<Sprite>("KimberLightningboltSilhouettes");
         SpriteDictionary.Abakhanskya = specialmercBundle.LoadAssetWithSubAssets<Sprite>("Abakhanskya");
         SpriteDictionary.Vagrants = monsterBundle.LoadAssetWithSubAssets<Sprite>("Vagrants");
         SpriteDictionary.Vagrants2 = monsterBundle.LoadAssetWithSubAssets<Sprite>("Vagrants2");

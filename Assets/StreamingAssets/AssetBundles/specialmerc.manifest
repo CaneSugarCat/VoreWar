@@ -1,9 +1,9 @@
 ManifestFileVersion: 0
-CRC: 2452810628
+CRC: 2169318872
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: a0ce5ecfc7c514fd57b213a4a03caee0
+    Hash: ae84b79d5476421c0dd21ec85326758e
   TypeTreeHash:
     serializedVersion: 2
     Hash: ea5a42e0fd8ea905efa7aa926a3b8944
@@ -34,12 +34,14 @@ Assets:
 - Assets/Sprites/Units/Singularity1.png
 - Assets/Sprites/Units/Taraluxia.png
 - Assets/Sprites/Units/Tatltuae.png
+- Assets/Sprites/Units/Kimber/KimberClothes.png
 - Assets/Sprites/Units/Ki.png
 - Assets/Sprites/Units/TaraTailStrikes.png
 - Assets/Sprites/Units/Vision.png
 - Assets/Sprites/Units/Nectar.png
 - Assets/Sprites/Units/zoey_addsheet.png
 - Assets/Sprites/Units/zoey.png
+- Assets/Sprites/Units/Kimber/KimberLightningboltSilhouettes.png
 - Assets/Sprites/Units/Auri.png
 - Assets/Sprites/Units/zera/zera240.png
 - Assets/Sprites/Units/zera/1x2_bols.png
@@ -54,6 +56,7 @@ Assets:
 - Assets/Sprites/Units/zera/Front Belly 2x1.png
 - Assets/Sprites/Units/SalixGen.png
 - Assets/Sprites/Units/Singularity2.png
+- Assets/Sprites/Units/Kimber/KimberBody.png
 - Assets/Sprites/Units/Olivia.png
 - Assets/Sprites/Units/Selicia.png
 - Assets/Sprites/Units/Bella/BellaBody2.png

@@ -115,7 +115,7 @@ public enum SpecialItems
     CherubWeapon,
     SeraphWeapon,
     RenamonWeapon,
-    OliviaWeapon,
+    KimberWeapon,
 }
 
 

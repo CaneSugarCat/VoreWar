@@ -362,6 +362,9 @@ public class SpriteDictionary : MonoBehaviour
     public static Sprite[] Konane;
     public static Sprite[] Cherub;
     public static Sprite[] Seraph;
+    public static Sprite[] KimberBody;
+    public static Sprite[] KimberClothes;
+    public static Sprite[] KimberLightningboltSilhouettes;
     
     [Header("Bosses")]
     public static Sprite[] Abakhanskya;

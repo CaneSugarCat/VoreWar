@@ -161320,6 +161320,7 @@ MonoBehaviour:
   BattleReviewText: {fileID: 403884769}
   ArrowPrefab: {fileID: 1587365558784220, guid: a5d5969efd17803439e5ad9321f76d21,
     type: 3}
+  LineEffectPrefab: {fileID: 0}
   HitEffectPrefab: {fileID: 1923043797673130, guid: 8872417ecd3d29b40a1b093f001b7ed4,
     type: 3}
   SkullPrefab: {fileID: 1409011130989796, guid: 1d3c622198ffc7944871c9682ede6de5,

@@ -15,6 +15,7 @@ public class Actor_Unit
         Attacking,
         RangeAttacking,
         MeleeAttacking,
+        CastingSpell,
         OralVore,
         CockVore,
         TailVore,
@@ -586,6 +587,12 @@ public class Actor_Unit
         Mode = DisplayMode.Hurt;
         animationUpdateTime = 1.0f;
     }
+
+    public void SetCastingMode(float timemult = 1f)
+    {
+        Mode = DisplayMode.CastingSpell;
+        animationUpdateTime = 1.0f * timemult;
+    }
     public int CheckAnimationFrame()
     {
         if (Mode == DisplayMode.IdleAnimation)
@@ -790,6 +797,7 @@ public class Actor_Unit
     public bool IsSpecialAttacking => Mode == DisplayMode.SpecialAttack;
     public bool IsRangeAttacking => Mode == DisplayMode.RangeAttacking;
     public bool IsMeleeAttacking => Mode == DisplayMode.MeleeAttacking;
+    public bool IsCastingSpell=> Mode == DisplayMode.CastingSpell;
 
     /// <summary>
     /// This one Covers all forms of consuming
@@ -3549,6 +3557,14 @@ public class Actor_Unit
             return;
         State.GameManager.SoundManager.PlaySpellCast(spell, this);
         OnSpellCast(spell, target == null ? targetArea : target.Position);
+
+        if (Unit.Race == Race.Kimber)
+        {
+
+        }
+        SetCastingMode();
+
+
 
         if (target != null)
         {

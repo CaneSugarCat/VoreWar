@@ -1021,10 +1021,10 @@ public class Unit
             FixedGear = true;
             Items[0] = State.World.ItemRepository.GetSpecialItem(SpecialItems.XelhildeWeapon);
         }
-        else if (race == Race.Olivia)
+        else if (race == Race.Kimber)
         {
             FixedGear = false;
-            Items[0] = State.World.ItemRepository.GetSpecialItem(SpecialItems.OliviaWeapon);
+            Items[0] = State.World.ItemRepository.GetSpecialItem(SpecialItems.KimberWeapon);
         }
         else if (race == Race.Skapa)
         {

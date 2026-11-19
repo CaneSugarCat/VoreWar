@@ -122,7 +122,6 @@ static class RaceParameters
     static readonly RaceTraits Xelhilde;
     static readonly RaceTraits BoomBunnies;
     static readonly RaceTraits FeralSlime;
-    static readonly RaceTraits Olivia;
     static readonly RaceTraits ViraeUltimae;
     static readonly RaceTraits Iliijiith;
     static readonly RaceTraits Equaleon;
@@ -158,6 +157,7 @@ static class RaceParameters
     static readonly RaceTraits Cherub;
     static readonly RaceTraits Seraph;
     static readonly RaceTraits SoulSprite;
+    static readonly RaceTraits Kimber;
 
     internal static RaceTraits GetRaceTraits(Race race)
     {
@@ -397,8 +397,8 @@ static class RaceParameters
                 return OoviKat;
             case Race.FeralSlime:
                 return FeralSlime;
-            case Race.Olivia:
-                return Olivia;
+            case Race.Kimber:
+                return Kimber;
             case Race.MainlandElves:
                 return MainlandElves;
             case Race.Bears:
@@ -4512,7 +4512,7 @@ static class RaceParameters
             RaceDescription = "A seductive herm barioth",
         };
 
-        Olivia = new RaceTraits()
+        Kimber = new RaceTraits()
         {
             BodySize = 9,
             StomachSize = 12,
