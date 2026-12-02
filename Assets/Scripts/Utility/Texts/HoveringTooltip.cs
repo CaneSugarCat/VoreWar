@@ -11,6 +11,11 @@ public class HoveringTooltip : MonoBehaviour
     RectTransform rect;
     int remainingFrames = 0;
 
+    static List<Traits> advancedTraitDesc = new List<Traits>()
+    {
+        Traits.Multifaceted,
+        Traits.MistyStep,
+    };
     private void Start()
     {
         rect = GetComponent<RectTransform>();
@@ -202,7 +207,7 @@ public class HoveringTooltip : MonoBehaviour
 
         if (Enum.TryParse(words[2], out Traits trait))
         {
-            if (trait == Traits.Multifaceted)
+            if (advancedTraitDesc.Contains(trait))
             {
                 return GetTraitDataWithActorData(trait, unit, actor);
             }
@@ -356,7 +361,7 @@ public class HoveringTooltip : MonoBehaviour
         {
             if (words[2] == AllSpells[i].Name || (complete.Contains(AllSpells[i].Name) && AllSpells[i].Name.Contains(words[2]))) // Ensures that the phrase contains the highlighed word
             {
-                return $"{AllSpells[i].Description}\nRange: {AllSpells[i].Range.Min}-{AllSpells[i].Range.Max}\nMana Cost: {AllSpells[i].ManaCost}\nTargets: {string.Join(", ", AllSpells[i].AcceptibleTargets)}";
+                return $"{AllSpells[i].Description}\n{(AllSpells[i].BonusInfo != null && actor != null ? $"{AllSpells[i].BonusInfo.Invoke(actor)}\n" : "")}Range: {AllSpells[i].Range.Min}-{AllSpells[i].Range.Max}\nMana Cost: {AllSpells[i].ManaCost}\nTargets: {string.Join(", ", AllSpells[i].AcceptibleTargets)}";
             }
         }
 
@@ -843,7 +848,7 @@ public class HoveringTooltip : MonoBehaviour
                 return "When hit by an attack, unit has a 50% chance to teleport to a random space within 3 spaces. If a unit occupies that space, this unit is consumed by the occupier.";
             case Traits.CurseOfCraving:
                 return "At the start of battle, this unit has a 50% chance to have eaten one of its allies.";
-            case Traits.CurseOfPreyportaion:
+            case Traits.CurseOfPreyportation:
                 return "At the start of battle, this unit has a 25% chance to teleported into a random predator.";
             case Traits.Competitive:
                 return "Unit deals bonus ranged and melee damage to members of the same race.";
@@ -933,6 +938,10 @@ public class HoveringTooltip : MonoBehaviour
                 return "Unit gains +3 actions on melee attacks or vore attempts.";
             case Traits.StunningStrike:
                 return "A special attack that deals normal damage and stuns its target based on Will. Damage and stun duration increases based on remaining MP percentage. Can be used once every 3 turns.";
+            case Traits.MistyStep:
+                return "An attack or vore attempt that would kill, surrender, or consume this Unit has a chance to automatically fail. If this occurs, this unit is teleported away and the chance it can trigger again is halved.";
+            case Traits.Immutable:
+                return "Unit can not be converted and will not change sides..";
         }  
         return "<b>This trait needs a tooltip!</b>";
     }
@@ -968,6 +977,10 @@ public class HoveringTooltip : MonoBehaviour
                 return "Units highest stat becomes its favored stat and gains the following effect:\n" + "<b>Valient(End)</b>: When this unit takes damage over 10% of its current health, the excess is reduced by by 50%.";
             case Traits.Multifaceted when unit.GetHighestStatIndex() == 7:
                 return "Units highest stat becomes its favored stat and gains the following effect:\n" + "<b>Gloomy(Stm)</b>: This unit inflicts stacking Lethargy on consumed enemies, reducing their offensive stats for 3 turns.";
+            case Traits.MistyStep when unit == null || State.GameManager.CurrentScene == State.GameManager.Start_Mode:
+                return "An attack or vore attempt that would kill, surrender, or consume this Unit has a chance to automatically fail. If this occurs, this unit is teleported away and the chance it can trigger again is halved.";
+            case Traits.MistyStep when unit.TempBoosts != null:
+                return $"An attack or vore attempt that would kill, surrender, or consume this Unit has a chance to automatically fail. If this occurs, this unit is teleported away and the chance it can trigger again is halved.\n Currently: {(100/(unit.TempBoosts.MistyStepUses+1))}%";
 
         } 
         return "<b>This trait needs a tooltip!</b>";

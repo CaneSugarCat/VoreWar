@@ -438,7 +438,7 @@ public class Unit
 
     internal bool CanBeConverted()
     {
-        return Type != UnitType.Summon && Type != UnitType.Leader && Type != UnitType.SpecialMercenary && HasTrait(Traits.Eternal) == false && SavedCopy == null && Level > 0;
+        return Type != UnitType.Summon && Type != UnitType.Leader && Type != UnitType.SpecialMercenary && HasTrait(Traits.Eternal) == false && HasTrait(Traits.Immutable) == false && SavedCopy == null && Level > 0;
     }
 
     internal bool AtypicalBiology()
@@ -656,6 +656,17 @@ public class Unit
             return _tempBoosts;
         }
         set => _tempBoosts = value;
+    }
+    private LongBoosts _longBoosts;
+    internal LongBoosts LongBoosts
+    {
+        get
+        {
+            if (_longBoosts == null)
+                _longBoosts = new LongBoosts();
+            return _longBoosts;
+        }
+        set => _longBoosts = value;
     }
 
     [OdinSerialize]
@@ -1760,6 +1771,9 @@ public class Unit
                 bonus -= GetStatBase(stat) * (eff.Strength * eff.Duration / 50);
             }
         }
+
+        bonus -= GetStatusEffect(StatusEffectType.StatsDown)?.Strength ?? 0;
+        bonus += GetStatusEffect(StatusEffectType.StatsUp)?.Strength ?? 0;
 
         return Mathf.RoundToInt(bonus);
     }

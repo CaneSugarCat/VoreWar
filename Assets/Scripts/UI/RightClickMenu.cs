@@ -441,12 +441,22 @@ public class RightClickMenu : MonoBehaviour
     private int AddSpell(Spell spell, Actor_Unit actor, Actor_Unit target, int currentButton, int range, float spellChance)
     {
         int ModifiedManaCost = spell.ManaCost + (spell.ManaCost * (actor.Unit.GetStatusEffect(StatusEffectType.SpellForce) != null ? actor.Unit.GetStatusEffect(StatusEffectType.SpellForce).Duration / 10 : 0));
-        if (actor.Unit.Mana >= ModifiedManaCost || spell.IsFree)
-            Buttons[currentButton].GetComponentInChildren<Text>().text = $"{spell.Name} {(spell.Resistable ? Mathf.Round(100 * spellChance).ToString() : "100")}%";
+        if ((actor.Unit.Mana >= ModifiedManaCost || spell.IsFree) && spell.CastCondition == null)
+            Buttons[currentButton].GetComponentInChildren<Text>().text = $"{spell.Name} {((spell.Resistable || (spell.ResistableCondition?.Invoke(actor) ?? true)) ? Mathf.Round(100 * spellChance).ToString() : "100")}%";
+        else if ((actor.Unit.Mana >= ModifiedManaCost || spell.IsFree) && spell.CastCondition != null)
+            switch (spell.Id)
+            {
+                case "soulrend-strike":
+                    Buttons[currentButton].GetComponentInChildren<Text>().text = $"{spell.Name} ({actor.Unit.LongBoosts.Souls})";
+                    break;
+                default:
+                    Buttons[currentButton].GetComponentInChildren<Text>().text = $"{spell.Name}";
+                    break;
+            }
         else
             Buttons[currentButton].GetComponentInChildren<Text>().text = $"{spell.Name} (no mana)";
         Buttons[currentButton].onClick.AddListener(() => spell.TryCast(actor, target));
-        if ((range < spell.Range.Min || range > spell.Range.Max || actor.Unit.Mana < ModifiedManaCost) && !spell.IsFree)
+        if ((range < spell.Range.Min || range > spell.Range.Max || actor.Unit.Mana < ModifiedManaCost) && !spell.IsFree && !(spell.CastCondition != null ? spell.CastCondition.Invoke(actor) : true))
             Buttons[currentButton].interactable = false;
         Buttons[currentButton].onClick.AddListener(FinishAction);
         currentButton++;
@@ -457,12 +467,22 @@ public class RightClickMenu : MonoBehaviour
     {
         int ModifiedManaCost = spell.ManaCost + (spell.ManaCost * (actor.Unit.GetStatusEffect(StatusEffectType.SpellForce) != null ? actor.Unit.GetStatusEffect(StatusEffectType.SpellForce).Duration/10 : 0));
 
-        if (actor.Unit.Mana >= ModifiedManaCost || spell.IsFree)
+        if ((actor.Unit.Mana >= ModifiedManaCost || spell.IsFree) && spell.CastCondition == null)
             Buttons[currentButton].GetComponentInChildren<Text>().text = $"{spell.Name}";
+        else if ((actor.Unit.Mana >= ModifiedManaCost || spell.IsFree) && spell.CastCondition != null)
+            switch (spell.Id)
+            { 
+                case "soulrend-strike":
+                    Buttons[currentButton].GetComponentInChildren<Text>().text = $"{spell.Name} ({actor.Unit.LongBoosts.Souls})";
+                    break;
+                default:
+                    Buttons[currentButton].GetComponentInChildren<Text>().text = $"{spell.Name}";
+                    break;
+            }
         else
             Buttons[currentButton].GetComponentInChildren<Text>().text = $"{spell.Name} (no mana)";
         Buttons[currentButton].onClick.AddListener(() => spell.TryCast(actor, location));
-        if ((range < spell.Range.Min || range > spell.Range.Max || actor.Unit.Mana < ModifiedManaCost) && !spell.IsFree)
+        if ((range < spell.Range.Min || range > spell.Range.Max || actor.Unit.Mana < ModifiedManaCost) && !spell.IsFree && !(spell.CastCondition != null ? spell.CastCondition.Invoke(actor) : true))
             Buttons[currentButton].interactable = false;
         Buttons[currentButton].onClick.AddListener(FinishAction);
         currentButton++;

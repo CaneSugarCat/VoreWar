@@ -15,16 +15,23 @@ public class LineEffect : MonoBehaviour
     internal float travelTime;
     internal float timemult;
     internal float distance;
+    internal bool stretch;
+    internal GameObject head;
 
     Action PlayHitSound;
-    Action CreateHitEffect;    
+    Action CreateHitEffect;
 
-    public void Setup(Vec2i startLocation, Vec2i endLocation, Actor_Unit target, Action hitSound, Action hitEffect, float traveltime = 0f, float timemultiplier = 1f)
+    // Remember to set Sprites pivot point to bottom center in sprite editor.
+    public void Setup(Vec2i startLocation, Vec2i endLocation, Actor_Unit target, Action hitSound, Action hitEffect, float traveltime = 0f, float timemultiplier = 1f, bool shouldstretch = false, GameObject headPrefab = null)
     {
         travelTime = traveltime;
         timemult = timemultiplier;
 
         GeneralSetup(startLocation, endLocation);
+
+        stretch = shouldstretch;
+
+        head = headPrefab;
 
         PlayHitSound = hitSound;
         CreateHitEffect = hitEffect;
@@ -36,12 +43,16 @@ public class LineEffect : MonoBehaviour
         EndLocation = endLocation;
         Line.transform.position = StartLocation;
         distance = startLocation.GetDistance(endLocation);
-        Debug.Log(distance);
+        //Debug.Log(distance);
         currentTime = 0;
         totalTime = 0.25f * timemult;
 
         float angle = 90 + (float)(Math.Atan2(startLocation.y - endLocation.y, startLocation.x - endLocation.x) * 180 / Math.PI);
         Line.transform.localRotation = Quaternion.Euler(0, 0, angle);
+
+        if (head != null)
+            head.transform.localRotation = Quaternion.Euler(0, 0, angle);
+
     }
 
 
@@ -56,13 +67,31 @@ public class LineEffect : MonoBehaviour
             return;
         }
         currentTime += Time.deltaTime;
-        if (0 >= travelTime)
+        if (stretch)
         {
-            Line.GetComponent<SpriteRenderer>().size = new Vector2(1, distance);
+            if (0 <= travelTime)
+            {
+                Line.transform.localScale = new Vector3(Line.transform.localScale.x, distance, Line.transform.localScale.z);
+            }
+            else
+            {
+                Line.transform.localScale = new Vector3(Line.transform.localScale.x, Mathf.Lerp(0, distance, currentTime / travelTime), Line.transform.localScale.z);
+            }
         }
-        else
+        else // Adjust size
         {
-            Line.GetComponent<SpriteRenderer>().size = new Vector2(1, Mathf.Lerp(0, distance, currentTime / travelTime));
+            if (0 <= travelTime)
+            {
+                Line.GetComponent<SpriteRenderer>().size = new Vector2(1, distance);
+            }
+            else
+            {
+                Line.GetComponent<SpriteRenderer>().size = new Vector2(1, Mathf.Lerp(0, distance, currentTime / travelTime));
+            }
+        }
+        if (head != null)
+        {
+            head.transform.localPosition = new Vector3(EndLocation.x, EndLocation.y, Line.transform.localPosition.z);
         }
         //Line.transform.localPosition = new Vector2(StartLocation.x, StartLocation.y + (Mathf.Lerp(0, distance, currentTime / totalTime) - 1)/2);
         if (currentTime > totalTime)

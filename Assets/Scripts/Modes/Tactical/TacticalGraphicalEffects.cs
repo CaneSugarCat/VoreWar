@@ -417,6 +417,16 @@ static class TacticalGraphicalEffects
         effect.Setup(startLocation, endLocation, target, null, null);
     }
 
+    internal static void CreateSoulRendLine(Vec2i startLocation, Vec2i endLocation, Actor_Unit target)
+    {
+        if (State.GameManager.TacticalMode.turboMode)
+            return;
+        var prefab = State.GameManager.TacticalEffectPrefabList.SoulRendStrike;
+        var effect = Object.Instantiate(prefab, new Vector3(startLocation.x, startLocation.y, 0), new Quaternion()).GetComponent<LineEffect>();
+        var effecthead = Object.Instantiate(prefab, new Vector3(startLocation.x, startLocation.y, 0), new Quaternion()).GetComponent<GameObject>();
+        effect.Setup(startLocation, endLocation, target, null, null, 0,1,false, effecthead);
+    }
+
     internal static void CreatePollenCloud(Vec2i location)
     {
         if (State.GameManager.TacticalMode.turboMode)

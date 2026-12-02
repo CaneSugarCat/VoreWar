@@ -118,6 +118,8 @@ static class SpellList
     static internal readonly StatusSpell ViralInfection;
     static internal readonly StatusSpell DivinitysEmbrace;
     static internal readonly DamageSpell DivineNova;
+    static internal readonly DamageSpell SoulrendStrike;
+    static internal readonly DamageSpell LeechEnergy;
 
     static internal Dictionary<SpellTypes, Spell> SpellDict;
 
@@ -1774,6 +1776,108 @@ static class SpellList
             },
         };
         SpellDict[SpellTypes.DivineNova] = DivineNova;
+
+        LeechEnergy = new DamageSpell()
+        {
+            Name = "Leech Energy",
+            Id = "leech-energy",
+            SpellType = SpellTypes.LeechEnergy,
+            Description = "Deals damage and reduces the target's stats.\n Normal units are afflicted with SoulLeech, granting this unit a soul when they die.",
+            BonusInfo = (a) => $"Stats Down:{a.Unit.GetStat(Stat.Mind) / 20}\n Effect Duration: {3 + (a.Unit.Level / 5)}",
+            AcceptibleTargets = new List<AbilityTargets>() { AbilityTargets.Enemy},
+            Range = new Range(8),
+            Tier = 0,
+            Damage = (a, t) => (8 * ((a.Unit.GetStat(Stat.Mind) + 60) / 60)),
+            Resistable = true,
+            OnExecute = (a, t) =>
+            {
+                int curr = t.Unit.Health;
+                a.CastOffensiveSpell(LeechEnergy, t);
+                TacticalGraphicalEffects.CreateGenericMagic(a.Position, t.Position, t);
+                bool didSpellHit = curr != t.Unit.Health;
+                if (didSpellHit)
+                {
+                    if (t.Unit.IsDead && !(t.Unit.Race >= Race.Selicia))
+                    {
+                        a.Unit.Heal(t.Unit.MaxHealth / 20);
+                        a.Unit.GeneralStatIncrease(3);
+                        a.Unit.LongBoosts.Souls++;
+                        TacticalGraphicalEffects.CreateGenericMagic(a.Position, a.Position, a, TacticalGraphicalEffects.SpellEffectIcon.Buff);
+                        State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"{a.Unit.Name} absorbed {t.Unit.Name}'s soul.");
+                    }
+                    else
+                    {
+                        var downstat = a.Unit.GetStatusEffect(StatusEffectType.StatsDown);
+                        float scaledeffect = a.Unit.GetStat(Stat.Mind) / 20;
+                        int scaleddur = 3 + (a.Unit.Level / 5);
+                        if (downstat != null)
+                            t.Unit.ApplyStatusEffect(StatusEffectType.StatsDown, downstat.Strength + scaledeffect, scaleddur);
+                        else
+                            t.Unit.ApplyStatusEffect(StatusEffectType.StatsDown, scaledeffect, scaleddur);
+                        if (!(t.Unit.Race >= Race.Selicia))
+                        {
+                            t.Unit.ApplyStatusEffect(StatusEffectType.SoulTear, 1, scaleddur, a.Unit);
+                        }
+                    }                    
+                    TacticalGraphicalEffects.CreateGenericMagic(a.Position, t.Position, t, TacticalGraphicalEffects.SpellEffectIcon.Debuff);
+                }                
+            }
+        };
+        SpellDict[SpellTypes.LeechEnergy] = LeechEnergy;
+
+        SoulrendStrike = new DamageSpell()
+        {
+            Name = "Soulrend Strike",
+            Id = "soulrend-strike",
+            SpellType = SpellTypes.SoulrendStrike,
+            Description = "Expends 10, 20, or 30 souls to deal damage in a straight line. Improves at each threshold.",
+            BonusInfo = (a) => $"Currently deals {(a.Unit.LongBoosts.Souls >= 20 ? 100 : 50)}% of max HP as damage {(a.Unit.LongBoosts.Souls >= 30 ? "and always hits." : " .")}",
+            CastCondition = (a) => a.Unit.LongBoosts.Souls >= 10,
+            ResistableCondition = (a) => !(a.Unit.LongBoosts.Souls >= 30),
+            AcceptibleTargets = new List<AbilityTargets>() { AbilityTargets.Enemy, AbilityTargets.Tile },
+            Range = new Range(8),
+            Tier = 0,
+            AOEType = AreaOfEffectType.Line,
+            AreaOfEffect = 10, 
+            Damage = (a, t) => (a.Unit.LongBoosts.Souls >= 20 ? t.Unit.MaxHealth : t.Unit.MaxHealth / 2),
+            OnExecute = (a, t) =>
+            {
+                a.CastOffensiveSpell(SoulrendStrike, t);
+                TacticalGraphicalEffects.CreateSoulRendLine(a.Position, t.Position, t);
+                State.GameManager.SoundManager.PlaySpellCast(LightningBolt, a);
+                if (a.Unit.LongBoosts.Souls >= 30)
+                {
+                    a.Unit.LongBoosts.Souls -= 30;
+                }
+                else if (a.Unit.LongBoosts.Souls >= 20)
+                {
+                    a.Unit.LongBoosts.Souls -= 20;
+                }
+                else
+                {
+                    a.Unit.LongBoosts.Souls -= 10;
+                }
+            },
+            OnExecuteTile = (a, l) =>
+            {
+                a.CastOffensiveSpell(SoulrendStrike, null, l);
+                TacticalGraphicalEffects.CreateSoulRendLine(a.Position, l, null);
+                State.GameManager.SoundManager.PlaySpellCast(LightningBolt, a);
+                if (a.Unit.LongBoosts.Souls >= 30)
+                {
+                    a.Unit.LongBoosts.Souls -= 30;
+                }
+                else if (a.Unit.LongBoosts.Souls >= 20)
+                {
+                    a.Unit.LongBoosts.Souls -= 20;
+                }
+                else
+                {
+                    a.Unit.LongBoosts.Souls -= 10;
+                }
+            },
+        };
+        SpellDict[SpellTypes.SoulrendStrike] = SoulrendStrike;
     }
 }
 
@@ -1782,6 +1886,7 @@ public class Spell
     internal string Name;
     internal string Id;
     internal string Description;
+    internal Func<Actor_Unit, string> BonusInfo = null;
     internal List<AbilityTargets> AcceptibleTargets;
     internal SpellTypes SpellType;
     internal Range Range;
@@ -1792,6 +1897,7 @@ public class Spell
     /// Full - The normal AOE type
     /// FixedPattern - Will cause AreaOfEffect to be ignored and will use Pattern instead
     /// RotatablePattern - Same as above, but will apply the rotation to the patetrn based on target's position
+    /// Line - Used spells that starts at caster position to target position, extending based on range and stopping on first target hit. AOE increases spell pierce
     /// </summary>
     internal AreaOfEffectType AOEType = AreaOfEffectType.Full;
     /// <summary>The vector representing the spell's pattern
@@ -1809,9 +1915,12 @@ public class Spell
     internal int[,] Pattern;
     internal Action<Actor_Unit, Vec2i> OnExecuteTile;
     internal bool Resistable;
+    internal Func<Actor_Unit, bool> ResistableCondition = null;
     internal float ResistanceMult = 1;
     internal Action<Actor_Unit, Actor_Unit> OnExecute;
     internal bool IsFree = false;
+    /// <summary>Condition other than mana </summary>
+    internal Func<Actor_Unit, bool> CastCondition = null;
 
     internal bool TryCast(Actor_Unit actor, Vec2i location)
     {

@@ -102,7 +102,7 @@ public class ExternalTraitHandler
         }
         catch (Exception e)
         {
-            Debug.LogError(e.Message + "There was an issue while updating tagged traits.");
+            Debug.LogError(e.Message + "There was an issue while updating tagged traits. If you changed a trait's name, you'll need to adjust its default entry in StreamingAssets/taggedTraits.json");
         }
         traitJson.Close();
         // Check if tagged trait file exists

@@ -98,5 +98,11 @@
     Gorging = 49,
     /// <summary>Prevents movement.</summary>
     Stunned = 50,
+    /// <summary>Reduces all stats by strength after all other modifiers.</summary>
+    StatsDown = 51,
+    /// <summary>Boosts all stats by strength after all other modifiers.</summary>
+    StatsUp = 52,
+    /// <summary>Prevents respawn effects from triggering, grants applying unit 1 'Soul' and heals them for 5% of this units maximum HP</summary>
+    SoulTear = 53,
 }
 

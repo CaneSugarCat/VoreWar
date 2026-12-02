@@ -2,7 +2,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor.Experimental.UIElements.GraphView;
 using UnityEngine;
+using UnityEngine.SocialPlatforms;
 
 interface IVoreCallback
 {
@@ -1477,24 +1479,40 @@ public class PredatorComponent
                     unit.RandomStatIncrease(1);
                 }
             }
-            if (preyUnit.Unit.GetStatusEffect(StatusEffectType.Respawns) != null)
+            bool respawnblocked = false;
+            if (preyUnit.Unit.GetStatusEffect(StatusEffectType.SoulTear) != null)
             {
-                var spawnLoc = TacticalUtilities.GetRandomTileForActor(preyUnit.Actor);
-                if (spawnLoc == null)
-                    State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"{preyUnit.Unit.Name} was unable to respawn!");
-                else
+                respawnblocked = true;
+                var st = preyUnit.Unit.GetStatusEffect(StatusEffectType.SoulTear);
+                if (st.Applicator != null)
                 {
-                    TacticalUtilities.Resurrect((spawnLoc), preyUnit.Actor);
-                    TacticalGraphicalEffects.CreateGenericMagic(spawnLoc, spawnLoc, preyUnit.Actor, TacticalGraphicalEffects.SpellEffectIcon.Resurrect);
-                    preyUnit.Unit.Health = preyUnit.Unit.MaxHealth;
-                    preyUnit.Unit.RemoveRespawns();
-                    FreeUnit(preyUnit.Actor);
-                    if (preyUnit.Unit.Race != Race.RwuMercenaries)
-                        State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"{preyUnit.Unit.Name} has respawned!");
-                    else
-                        State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"Reinforcements have arrived!");
+                    st.Applicator.Heal(preyUnit.Unit.MaxHealth / 20);
+                    st.Applicator.GeneralStatIncrease(3);
+                    st.Applicator.LongBoosts.Souls++;
+                    State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"{st.Applicator.Name} absorbed {preyUnit.Unit.Name}'s soul.");
                 }
-                return 0;
+            }
+            if (!respawnblocked)
+            {
+                if (preyUnit.Unit.GetStatusEffect(StatusEffectType.Respawns) != null)
+                {
+                    var spawnLoc = TacticalUtilities.GetRandomTileForActor(preyUnit.Actor);
+                    if (spawnLoc == null)
+                        State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"{preyUnit.Unit.Name} was unable to respawn!");
+                    else
+                    {
+                        TacticalUtilities.Resurrect((spawnLoc), preyUnit.Actor);
+                        TacticalGraphicalEffects.CreateGenericMagic(spawnLoc, spawnLoc, preyUnit.Actor, TacticalGraphicalEffects.SpellEffectIcon.Resurrect);
+                        preyUnit.Unit.Health = preyUnit.Unit.MaxHealth;
+                        preyUnit.Unit.RemoveRespawns();
+                        FreeUnit(preyUnit.Actor);
+                        if (preyUnit.Unit.Race != Race.RwuMercenaries)
+                            State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"{preyUnit.Unit.Name} has respawned!");
+                        else
+                            State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"Reinforcements have arrived!");
+                    }
+                    return 0;
+                }
             }
         }
 
@@ -2757,6 +2775,17 @@ public class PredatorComponent
             float v = target.GetDevourChance(actor, skillBoost: actor.Unit.GetStat(Stat.Mind));
             if (r < v)
             {
+                if (target.Unit.HasTrait(Traits.MistyStep))
+                {
+                    if (State.Rand.Next(target.Unit.TempBoosts.MistyStepUses + 1) == 0 && !target.Surrendered)
+                    {
+                        target.Unit.TempBoosts.MistyStepUses++;
+                        TacticalUtilities.TeleportAwayFromAttacker(target, this.actor);
+                        State.GameManager.TacticalMode.Log.RegisterSpellMiss(unit, target.Unit, spell.SpellType, chance);
+                        return false;
+                    }
+                }
+
                 if (target.Unit.IsDead == false)
                     AlivePrey++;
                 State.GameManager.TacticalMode.TacticalStats.RegisterVore(unit.Side);
@@ -2852,6 +2881,15 @@ public class PredatorComponent
             }
             float r = (float)State.Rand.NextDouble();
             float v = target.GetDevourChance(actor, skillBoost: boost);
+            if (target.Unit.HasTrait(Traits.MistyStep) && r < v)
+            {
+                if (State.Rand.Next(target.Unit.TempBoosts.MistyStepUses + 1) == 0 && !target.Surrendered)
+                {
+                    target.Unit.TempBoosts.MistyStepUses++;
+                    TacticalUtilities.TeleportAwayFromAttacker(target, this.actor);
+                    v = -1;
+                }
+            }
             if (r < v)
             {
                 target = PerformNearbyTraitCheck(target);

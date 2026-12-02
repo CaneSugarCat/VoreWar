@@ -79,5 +79,7 @@
     Explode = 118,
     SweepingSwallow = 119,
     DivineNova = 120,
+    SoulrendStrike = 121,
+    LeechEnergy = 122,
 }
 

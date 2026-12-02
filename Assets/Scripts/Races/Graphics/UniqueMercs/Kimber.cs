@@ -17,7 +17,7 @@ class Kimber : DefaultRaceData
         LightningBolt,
     }
 
-    RaceFrameList LightningBoltEffect = new RaceFrameList(new int[5] { 0, 1, 2, 3, 4 }, new float[5] { .1f, .1f, .1f, .07f, .07f});
+    RaceFrameList LightningBoltEffect = new RaceFrameList(new int[6] { 0, 1, 2, 3, 4, 5}, new float[6] { .3f, .05f, .05f, .05f, .05f, .55f});
     internal Kimber()
     {
 
@@ -41,7 +41,7 @@ class Kimber : DefaultRaceData
         EyeTypes = 1;
         EyeColors = 1;
         SecondaryEyeColors = 1;
-        BodySizes = 2;
+        BodySizes = 2;        
 
         AllowedMainClothingTypes = new List<MainClothing>()
         {
@@ -103,7 +103,7 @@ class Kimber : DefaultRaceData
         BodyAccent12 = new SpriteExtraInfo(18, BodyAccentSprite12, WhiteColored); // Leg Silhouettes
         BodyAccent13 = new SpriteExtraInfo(18, BodyAccentSprite13, WhiteColored); // Body Silhouettes
         BodyAccent14 = new SpriteExtraInfo(18, BodyAccentSprite14, WhiteColored); // Head Silhouettes
-        BodyAccent16 = new SpriteExtraInfo(5, BodyAccentSprite16, WhiteColored); // Lower Wounds
+        BodyAccent16 = new SpriteExtraInfo(0, BodyAccentSprite16, WhiteColored); // Lower Wounds
         Mouth = null;
         Hair = null;
         Hair2 = null;
@@ -134,7 +134,7 @@ class Kimber : DefaultRaceData
     {
         base.RandomCustom(unit);
         unit.Name = "Kimber";
-        unit.ClothingAccessoryType = State.Rand.Next(2);
+        unit.ClothingType = 7;
     }
     internal override int BreastSizes => 2;
     internal override int DickSizes => 3;
@@ -327,7 +327,7 @@ class Kimber : DefaultRaceData
                 {
                     return null;
                 }
-                return SilhouettesSprites[45 + LightningBoltEffect.frames[actor.AnimationController.frameLists[0].currentFrame]];
+                return SilhouettesSprites[47 + LightningBoltEffect.frames[actor.AnimationController.frameLists[0].currentFrame]];
             default:
                 break;
         }
@@ -355,7 +355,11 @@ class Kimber : DefaultRaceData
                         }
                     }
                 }
-                return SilhouettesSprites[0 + LightningBoltEffect.frames[actor.AnimationController.frameLists[0].currentFrame]];
+                if (actor.AnimationController.frameLists[0].currentFrame == 0)
+                {
+                    return null;
+                }
+                return SilhouettesSprites[0 + LightningBoltEffect.frames[actor.AnimationController.frameLists[0].currentFrame] - 1 + (actor.AnimationController.frameLists[0].currentFrame == 6 ? -1 : 0)];
             default:
                 break;
         }
@@ -383,7 +387,11 @@ class Kimber : DefaultRaceData
                         }
                     }
                 }
-                return SilhouettesSprites[(!actor.Unit.HasBreasts ? 10 : (15 + 5*(actor.Unit.BreastSize))) + LightningBoltEffect.frames[actor.AnimationController.frameLists[0].currentFrame]];
+                if (actor.AnimationController.frameLists[0].currentFrame == 0)
+                {
+                    return null;
+                }
+                return SilhouettesSprites[(!actor.Unit.HasBreasts ? 10 : (15 + 5*(actor.Unit.BreastSize))) + LightningBoltEffect.frames[actor.AnimationController.frameLists[0].currentFrame] - 1 + (actor.AnimationController.frameLists[0].currentFrame == 6 ? -1 : 0)];
             default:
                 break;
         }
@@ -411,7 +419,11 @@ class Kimber : DefaultRaceData
                         }
                     }
                 }
-                return SilhouettesSprites[25 + (actor.Unit.HeadType * 5) + LightningBoltEffect.frames[actor.AnimationController.frameLists[0].currentFrame]];
+                if (actor.AnimationController.frameLists[0].currentFrame == 0)
+                {
+                    return null;
+                }
+                return SilhouettesSprites[25 + (actor.Unit.HeadType * 5) + LightningBoltEffect.frames[actor.AnimationController.frameLists[0].currentFrame] - 1 + (actor.AnimationController.frameLists[0].currentFrame == 6 ? -1 : 0)];
             default:
                 break;
         }

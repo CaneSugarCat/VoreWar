@@ -4,6 +4,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TacticalDecorations;
+using UnityEditor.Experimental.UIElements.GraphView;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Tilemaps;
@@ -2828,7 +2829,7 @@ public class TacticalMode : SceneBase
                 }
             }
 
-            float magicChance = CurrentSpell.Resistable ? target.GetMagicChance(actor, CurrentSpell) : 1;
+            float magicChance = (CurrentSpell.Resistable || (CurrentSpell.ResistableCondition?.Invoke(actor) ?? true)) ? target.GetMagicChance(actor, CurrentSpell) : 1;
 
             if (CurrentSpell == SpellList.Maw || CurrentSpell == SpellList.GateMaw)
                 magicChance *= target.GetDevourChance(actor, skillBoost: actor.Unit.GetStat(Stat.Mind));
@@ -5980,7 +5981,7 @@ public class TacticalMode : SceneBase
                 }
             }
 
-            if (actor.Unit.HasTrait(Traits.CurseOfPreyportaion))
+            if (actor.Unit.HasTrait(Traits.CurseOfPreyportation))
             {
                 if (State.Rand.Next(4) == 0)
                 {

@@ -4,6 +4,18 @@ TextureImporter:
   fileIDToRecycleName:
     21300000: Hero Armor_6
     21300002: Hero Armor_7
+    21300004: KimberLightningbolt_0
+    21300006: KimberLightningbolt_1
+    21300008: KimberLightningbolt_2
+    21300010: KimberLightningbolt_3
+    21300012: KimberLightningbolt_4
+    21300014: KimberLightningbolt_5
+    21300016: KimberLightningbolt_6
+    21300018: KimberLightningbolt_7
+    21300020: KimberLightningbolt_8
+    21300022: KimberLightningbolt_9
+    21300024: KimberLightningbolt_10
+    21300026: KimberLightningbolt_11
   externalObjects: {}
   serializedVersion: 9
   mipmaps:
@@ -108,161 +120,241 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Hero Armor_0
+      name: KimberLightningbolt_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 320
-        width: 160
-        height: 160
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        y: 120
+        width: 120
+        height: 120
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 962be4d63cba64b45adbe4261adc395b
+      spriteID: 69913347af96e484788d10d13a436e3f
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Hero Armor_1
+      name: KimberLightningbolt_1
       rect:
         serializedVersion: 2
-        x: 160
-        y: 320
-        width: 160
-        height: 160
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 120
+        y: 120
+        width: 120
+        height: 120
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 1e0f7c6bc81c7d84eaeb97d6c259db5b
+      spriteID: 887bdcb1262ed2b40b7b51c6b74252f1
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Hero Armor_2
+      name: KimberLightningbolt_2
       rect:
         serializedVersion: 2
-        x: 320
-        y: 320
-        width: 160
-        height: 160
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 240
+        y: 120
+        width: 120
+        height: 120
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9aaed5a13afffaf45a0a1815055598a7
+      spriteID: 338c5479a0065bb41a7e71045f1ebe0a
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Hero Armor_3
+      name: KimberLightningbolt_3
       rect:
         serializedVersion: 2
-        x: 0
-        y: 160
-        width: 160
-        height: 160
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 360
+        y: 120
+        width: 120
+        height: 120
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 14a05cbe25fc7c749a412b469e7e8065
+      spriteID: 979bb13c116849a46a2f0c15af5a76b3
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Hero Armor_4
+      name: KimberLightningbolt_4
       rect:
         serializedVersion: 2
-        x: 160
-        y: 160
-        width: 160
-        height: 160
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 480
+        y: 120
+        width: 120
+        height: 120
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 670ee4016792e9441bf46a17c9b3d7c3
+      spriteID: f54f0708aeb08424e803d36ca0799afb
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Hero Armor_5
+      name: KimberLightningbolt_5
       rect:
         serializedVersion: 2
-        x: 320
-        y: 160
-        width: 160
-        height: 160
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 600
+        y: 120
+        width: 120
+        height: 120
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cc465e52b9beb344cbb7da41f6abd301
+      spriteID: 1c3655ae59fd958468db7d3845c23c71
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Hero Armor_6
+      name: KimberLightningbolt_6
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 160
-        height: 160
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 120
+        height: 120
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a53b5b828cb9fe347bbf7afe791422ce
+      spriteID: dfb8b6f27fcb19e49a646bf804c8717d
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Hero Armor_7
+      name: KimberLightningbolt_7
       rect:
         serializedVersion: 2
-        x: 160
+        x: 120
         y: 0
-        width: 160
-        height: 160
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 120
+        height: 120
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 750d8cc238451f249bc93ef2ba58900c
+      spriteID: 41db7f747d39abe4d8d882d62786d07e
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KimberLightningbolt_8
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 2
+        width: 120
+        height: 120
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 759943f0fbe9a844d99169d7ad04b004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KimberLightningbolt_9
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 0
+        width: 120
+        height: 120
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e09579831b9903d42800fe75a736f0f9
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KimberLightningbolt_10
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 2
+        width: 120
+        height: 120
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03d13df98cf268b49b300f6e131df4a9
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: KimberLightningbolt_11
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 120
+        height: 120
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81f49f4c0a1378e408da0b81b160ba8d
       vertices: []
       indices: 
       edges: []

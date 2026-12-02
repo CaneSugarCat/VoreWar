@@ -25,4 +25,6 @@ public class TacticalEffectPrefabList : MonoBehaviour
     public GameObject Potion;
     public GameObject DivineNovaBlast;
     public GameObject DiamondStorm;
+    public GameObject SoulRendStrike;
+    public GameObject SoulRendStrikeHead;
 }

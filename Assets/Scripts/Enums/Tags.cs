@@ -446,7 +446,7 @@ public enum Traits
     /// <summary>At the start of battle, this unit has a 50% chance to have eaten one of its allies.</summary>
     CurseOfCraving = 524,
     /// <summary>At the start of battle, this unit has a 25% chance to teleported into a random predator.</summary>
-    CurseOfPreyportaion = 525,
+    CurseOfPreyportation = 525,
     /// <summary>Prevents the AI from using weapons. AI will still buy weapons.</summary>
     VoreObsession = 526,
     /// <summary>If using size based settings: Bonus damage from larger units is reduced by 75% and Unit's damage against larger units is not reduced; Not using size based settings: Unit's damage is increased by 1% for every 1 size larger its target is. (capped at 25)</summary>
@@ -492,6 +492,10 @@ public enum Traits
     SweepingStrikes = 546,
     /// <summary>Unit does not suffer AP reduction when escaping.</summary>
     InvigoratingEscape = 547,
+    /// <summary>An attack or vore attempt that would kill, surrender, or consume this Unit has a chance to automatically fail. If this occurs, this unit is teleported away and the chance it can trigger again is halved. (100% chance)</summary>
+    MistyStep = 548,
+    /// <summary>Unit can not be converted and will not change sides.</summary>
+    Immutable = 549,
 
 
 

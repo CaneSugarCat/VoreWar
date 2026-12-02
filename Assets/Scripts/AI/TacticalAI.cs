@@ -1494,7 +1494,7 @@ public abstract class TacticalAI : ITacticalAI
         if (actor.Unit.UseableSpells == null || actor.Unit.UseableSpells.Any() == false)
             return -1;
 
-        var availableSpells = actor.Unit.UseableSpells.Where(sp => sp != SpellList.Resurrection && sp != SpellList.Reanimate && sp != SpellList.Bind && sp.ManaCost <= actor.Unit.Mana).ToList();
+        var availableSpells = actor.Unit.UseableSpells.Where(sp => sp != SpellList.Resurrection && sp != SpellList.Reanimate && sp != SpellList.Bind && (sp.ManaCost <= actor.Unit.Mana || sp.IsFree) && (sp.CastCondition != null ? sp.CastCondition.Invoke(actor) : true)).ToList();
 
         if (availableSpells == null || availableSpells.Any() == false)
             return -1;
@@ -1536,7 +1536,7 @@ public abstract class TacticalAI : ITacticalAI
     {
         if (actor.Unit.UseableSpells == null || actor.Unit.UseableSpells.Any() == false)
             return;
-        var availableSpells = actor.Unit.UseableSpells.Where(sp => sp != SpellList.Resurrection && sp != SpellList.Reanimate && sp != SpellList.Bind && sp.ManaCost <= actor.Unit.Mana).ToList();
+        var availableSpells = actor.Unit.UseableSpells.Where(sp => sp != SpellList.Resurrection && sp != SpellList.Reanimate && sp != SpellList.Bind && (sp.ManaCost <= actor.Unit.Mana || sp.IsFree) && (sp.CastCondition != null ? sp.CastCondition.Invoke(actor) : true)).ToList();
 
         if (availableSpells == null || availableSpells.Any() == false)
             return;

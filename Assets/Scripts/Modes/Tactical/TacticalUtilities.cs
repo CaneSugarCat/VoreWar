@@ -1630,4 +1630,43 @@ static internal List<Vec2i> TilesOnPattern(Vec2i location, int[,] TargetTiles, i
     {
         return (unit.HasTrait(Traits.FriendlyStomach) && (preyUnit.Unit.FixedSide == unit.GetApparentSide(preyUnit.Unit))) || unit.HasTrait(Traits.Endosoma) && preyUnit.Unit.IsDead == false;
     }
+
+    internal static bool TeleportAwayFromAttacker(Actor_Unit actor, Actor_Unit attacker)
+    {
+        int ypart = (actor.Unit.Side != 0 ? blockedClimberTiles.GetUpperBound(1) : 0);
+        Vec2i midpoint = new Vec2i(Math.Abs(attacker.Position.x - blockedClimberTiles.GetUpperBound(0)/2), Math.Abs(attacker.Position.y - ypart)/2);
+        if (!OpenTile(midpoint,actor) || UnitsWithinTiles(midpoint,1).Where(u=>u.Unit.IsEnemyOfSide(actor.Unit.Side)).Any()) //If tile is not movable or there is an enemy in adjacent space
+        {
+            List<Vec2i> openspaces = new List<Vec2i>();
+            foreach (var tile in TilesWithinRange(midpoint,1)) //Try to get adjacent open space
+            {
+                if (!OpenTile(tile, actor) || UnitsWithinTiles(tile, 1).Where(u => u.Unit.IsEnemyOfSide(actor.Unit.Side)).Any())
+                {
+                    openspaces.Add(tile);
+                }
+            }
+            if (openspaces.Any())
+            {
+                midpoint = openspaces[State.Rand.Next(openspaces.Count)];
+            }
+            else
+            {
+                foreach (var tile in TilesWithinRange(midpoint, 3)) //Try to get open space in wide area near initial location
+                {
+                    if (!OpenTile(tile, actor) || UnitsWithinTiles(tile, 1).Where(u => u.Unit.IsEnemyOfSide(actor.Unit.Side)).Any())
+                    {
+                        openspaces.Add(tile);
+                    }
+                }
+                if (openspaces.Any())
+                {
+                    midpoint = openspaces[State.Rand.Next(openspaces.Count)];
+                }
+            }
+        }
+        TacticalGraphicalEffects.CreateSmokeCloud(actor.Position, actor.Unit.GetScale() / 2);
+        actor.MoveTo(midpoint, tiles,0);
+        TacticalGraphicalEffects.CreateSmokeCloud(actor.Position, actor.Unit.GetScale() / 2);
+        return true;
+    }
 }

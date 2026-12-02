@@ -267,7 +267,6 @@ class Yordles : DefaultRaceData
             {
                 actor.Unit.BodyAccentType2 = 8;
             }
-            Debug.Log(140 + (actor.Unit.BodyAccentType2 * 2) + (actor.IsOralVoring ? 1 : 0));
             return YordlesCustomization1[140 + (actor.Unit.BodyAccentType2 * 2) + (actor.IsOralVoring ? 1 : 0)];
         }
         else

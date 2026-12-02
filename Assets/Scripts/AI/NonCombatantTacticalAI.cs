@@ -95,7 +95,7 @@ public class NonCombatantTacticalAI : RaceServantTacticalAI
     {
         if (actor.Unit.UseableSpells == null || actor.Unit.UseableSpells.Any() == false)
             return;
-        var friendlySpells = actor.Unit.UseableSpells.Where(sp => sp != SpellList.Resurrection && sp != SpellList.Reanimate && sp != SpellList.Bind && sp.ManaCost <= actor.Unit.Mana && sp.AcceptibleTargets.Contains(AbilityTargets.Ally)).ToList();
+        var friendlySpells = actor.Unit.UseableSpells.Where(sp => sp != SpellList.Resurrection && sp != SpellList.Reanimate && sp != SpellList.Bind && (sp.ManaCost <= actor.Unit.Mana || sp.IsFree) && (sp.CastCondition != null ? sp.CastCondition.Invoke(actor) : true) && sp.AcceptibleTargets.Contains(AbilityTargets.Ally)).ToList();
 
         if (friendlySpells == null || friendlySpells.Any() == false)
             return;

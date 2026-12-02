@@ -163,7 +163,7 @@ public class AdvancedUnitCommands : MonoBehaviour
         cb.pressedColor = pressed;
         button.colors = cb;
 
-        button.interactable = (actor.Unit.Mana >= ModifiedManaCost || spell.IsFree);
+        button.interactable = (actor.Unit.Mana >= ModifiedManaCost || spell.IsFree) && (spell.CastCondition != null ? spell.CastCondition.Invoke(actor) : true);
         button.gameObject.SetActive(true);
         index++;
         return button;

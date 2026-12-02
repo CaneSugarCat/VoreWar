@@ -2,6 +2,7 @@ using OdinSerializer;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SocialPlatforms;
@@ -851,7 +852,7 @@ public class Actor_Unit
         }
         int attackStat = attacker.Unit.GetStat(stat);
         int defenseStat = Unit.GetStat(Stat.Will);
-        if (currentSpell?.Resistable ?? false) //Skips if no spell is specified since that only involves AI calcs
+        if ((currentSpell?.Resistable ?? false) && (currentSpell?.ResistableCondition?.Invoke(this) ?? false)) //Skips if no spell is specified since that only involves AI calcs
         {
             defenseStat = (int)(defenseStat * currentSpell.ResistanceMult);
         }
@@ -2025,23 +2026,38 @@ public class Actor_Unit
             else
                 State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"In {LogUtilities.GPPHis(target.Unit)} last moments <b>{target.Unit.Name}</b> attacks <b>{Unit.Name}</b> dealing <color=red>{target.WeaponDamageAgainstTarget(this, false)}</color> damage!");
         }
-        if (target.Unit.GetStatusEffect(StatusEffectType.Respawns) != null)
+        bool respawnblocked = false;
+        if (target.Unit.GetStatusEffect(StatusEffectType.SoulTear) != null)
         {
-            var spawnLoc = TacticalUtilities.GetRandomTileForActor(target);
-            if (spawnLoc == null)
+            respawnblocked = true;
+            var st = target.Unit.GetStatusEffect(StatusEffectType.SoulTear);
+            if (st.Applicator != null)
             {
-                State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"{target.Unit.Name} was unable to respawn!");
+                st.Applicator.Heal(target.Unit.MaxHealth/20);
+                st.Applicator.GeneralStatIncrease(3);
+                st.Applicator.LongBoosts.Souls++;
             }
-            else
+        }
+        if (!respawnblocked)
+        {
+            if (target.Unit.GetStatusEffect(StatusEffectType.Respawns) != null)
             {
-                TacticalUtilities.Resurrect((spawnLoc),target);
-                TacticalGraphicalEffects.CreateGenericMagic(spawnLoc, spawnLoc, target, TacticalGraphicalEffects.SpellEffectIcon.Resurrect);
-                target.Unit.Health = target.Unit.MaxHealth;
-                target.Unit.RemoveRespawns();
-                if (target.Unit.Race != Race.RwuMercenaries)
-                    State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"{target.Unit.Name} has respawned!");
+                var spawnLoc = TacticalUtilities.GetRandomTileForActor(target);
+                if (spawnLoc == null)
+                {
+                    State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"{target.Unit.Name} was unable to respawn!");
+                }
                 else
-                    State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"Reinforcements have arrived!");
+                {
+                    TacticalUtilities.Resurrect((spawnLoc), target);
+                    TacticalGraphicalEffects.CreateGenericMagic(spawnLoc, spawnLoc, target, TacticalGraphicalEffects.SpellEffectIcon.Resurrect);
+                    target.Unit.Health = target.Unit.MaxHealth;
+                    target.Unit.RemoveRespawns();
+                    if (target.Unit.Race != Race.RwuMercenaries)
+                        State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"{target.Unit.Name} has respawned!");
+                    else
+                        State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"Reinforcements have arrived!");
+                }
             }
         }
     }
@@ -2077,25 +2093,41 @@ public class Actor_Unit
         if (Unit.HasTrait(Traits.TasteForBlood))
             GiveRandomBoost();
         Unit.GiveScaledExp(4 * target.Unit.ExpMultiplier, Unit.Level - target.Unit.Level);
-        if (target.Unit.GetStatusEffect(StatusEffectType.Respawns) != null)
+        bool respawnblocked = false;
+        if (target.Unit.GetStatusEffect(StatusEffectType.SoulTear) != null && spell.Id != "leech-energy")
         {
-            var spawnLoc = TacticalUtilities.GetRandomTileForActor(target);
-            if (spawnLoc == null)
+            respawnblocked = true;
+            var st = target.Unit.GetStatusEffect(StatusEffectType.SoulTear);
+            if (st.Applicator != null)
             {
-                State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"{target.Unit.Name} was unable to respawn!");
-            }
-            else
-            {
-                TacticalUtilities.Resurrect((spawnLoc),target);
-                TacticalGraphicalEffects.CreateGenericMagic(spawnLoc, spawnLoc, target, TacticalGraphicalEffects.SpellEffectIcon.Resurrect);
-                target.Unit.Health = target.Unit.MaxHealth;
-                target.Unit.RemoveRespawns();
-                if (target.Unit.Race != Race.RwuMercenaries)
-                    State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"{target.Unit.Name} has respawned!");
-                else
-                    State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"Reinforcements have arrived!");
+                st.Applicator.Heal(target.Unit.MaxHealth / 20);
+                st.Applicator.GeneralStatIncrease(3);
+                st.Applicator.LongBoosts.Souls++;
+                State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"{st.Applicator.Name} absorbed {target.Unit.Name}'s soul.");
             }
         }
+        if (!respawnblocked)
+        {
+            if (target.Unit.GetStatusEffect(StatusEffectType.Respawns) != null)
+            {
+                var spawnLoc = TacticalUtilities.GetRandomTileForActor(target);
+                if (spawnLoc == null)
+                {
+                    State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"{target.Unit.Name} was unable to respawn!");
+                }
+                else
+                {
+                    TacticalUtilities.Resurrect((spawnLoc), target);
+                    TacticalGraphicalEffects.CreateGenericMagic(spawnLoc, spawnLoc, target, TacticalGraphicalEffects.SpellEffectIcon.Resurrect);
+                    target.Unit.Health = target.Unit.MaxHealth;
+                    target.Unit.RemoveRespawns();
+                    if (target.Unit.Race != Race.RwuMercenaries)
+                        State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"{target.Unit.Name} has respawned!");
+                    else
+                        State.GameManager.TacticalMode.Log.RegisterMiscellaneous($"Reinforcements have arrived!");
+                }
+            }
+        }        
     }
 
     /// <summary>
@@ -2129,7 +2161,7 @@ public class Actor_Unit
         State.GameManager.TacticalMode.AITimer = Config.TacticalAttackDelay;
         if (State.GameManager.CurrentScene == State.GameManager.TacticalMode && State.GameManager.TacticalMode.IsPlayerInControl == false && State.GameManager.TacticalMode.turboMode == false)
             State.GameManager.CameraCall(Position);
-        chance = spell.Resistable ? GetMagicChance(attacker, spell, mod, stat) : 1;
+        chance = (spell.Resistable || (spell.ResistableCondition?.Invoke(attacker) ?? true)) ? GetMagicChance(attacker, spell, mod, stat) : 1;
         float r = (float)State.Rand.NextDouble();
         return r < chance;
     }
@@ -2341,6 +2373,17 @@ public class Actor_Unit
         float r = (float)State.Rand.NextDouble();
         if (r < chance)
         {
+            if (Unit.HasTrait(Traits.MistyStep))
+            {
+                if (State.Rand.Next(Unit.TempBoosts.MistyStepUses + 1) == 0 && !Surrendered)
+                {
+                    EquipmentFunctions.CheckEquipment(Unit, ranged ? EquipmentActivator.WhenRangedMissed : EquipmentActivator.WhenMeleeMissed, new object[] { this, attacker, damage });
+                    Unit.TempBoosts.MistyStepUses++;
+                    TacticalUtilities.TeleportAwayFromAttacker(this, attacker);
+                    return false;
+                }                
+            }
+
             EquipmentFunctions.CheckEquipment(Unit, ranged ? EquipmentActivator.WhenRangedHit : EquipmentActivator.WhenMeleeHit, new object[] { this, attacker, damage });
 
             Damage(damage, lethality: lethality);
@@ -3560,9 +3603,35 @@ public class Actor_Unit
 
         if (Unit.Race == Race.Kimber)
         {
-
+            if (spell.Id == "soulrend-strike")
+            {
+                Mode = DisplayMode.SpecialAttack;
+                animationUpdateTime = 1.0f * 3;
+                if (animationController?.frameLists != null && animationController.frameLists.Count() > 0)
+                {
+                    animationController.frameLists[0].currentlyActive = true;
+                }
+            }
+            else if (spell.Id == "leech-energy")
+            {
+                if (target.Unit.Race >= Race.Selicia)
+                {
+                    Mode = DisplayMode.VoreFail;
+                    animationUpdateTime = 1.0f;
+                }
+                else
+                {
+                    Mode = DisplayMode.VoreSuccess;
+                    animationUpdateTime = 1.0f;
+                }
+            }
+            else
+            {
+                SetCastingMode();
+            }
         }
-        SetCastingMode();
+        else
+            SetCastingMode();
 
 
 
@@ -3675,7 +3744,7 @@ public class Actor_Unit
             return false;
         OnSpellCast(spell, target == null ? targetArea : target.Position);
         bool hit = false;
-
+        SetCastingMode();
         State.GameManager.SoundManager.PlaySpellCast(spell, this);
 
         if (target != null)

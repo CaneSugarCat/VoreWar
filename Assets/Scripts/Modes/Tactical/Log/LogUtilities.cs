@@ -718,7 +718,6 @@ static class LogUtilities
         else if (unit.Race == Race.Ki) return "Jaws";
         else if (unit.Race == Race.Selicia) return "Claws";
         else if (unit.Race == Race.Xelhilde) return "Zweihänder";
-        else if (unit.Race == Race.Kimber) return "Static Fist";
         else if (unit.Race == Race.Nectar) return "Claws";
         else if (unit.Race == Race.Renamon) return "Palm Strike";
 
@@ -974,6 +973,13 @@ static class LogUtilities
             else if (weapon.Name == "Axe") return "Scythe";
             else if (weapon.Name == "Simple Bow") return "Slingbow";
             else if (weapon.Name == "Compound Bow") return "Mechanical Slingbow";
+            else if (weapon.Name == "Claw") return "Claws";
+        }
+        else if (unit.Race == Race.Umbreon)
+        {
+            if (weapon.Name == "Mace") return "Spear";
+            else if (weapon.Name == "Axe") return "Scepter Spear";
+            else if (weapon.Name == "Simple Bow") return "Shortbow ";
             else if (weapon.Name == "Claw") return "Claws";
         }
         else if (unit.Race == Race.Cats || unit.Race == Race.Dogs || unit.Race == Race.Foxes || unit.Race == Race.Wolves || unit.Race == Race.Bunnies || unit.Race == Race.Tigers)
