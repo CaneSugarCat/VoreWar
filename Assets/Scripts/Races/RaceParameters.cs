@@ -4547,7 +4547,7 @@ static class RaceParameters
                 Traits.Eternal,
             },
             InnateSpells = new List<SpellTypes>() { SpellTypes.LeechEnergy, SpellTypes.SoulrendStrike, SpellTypes.Trance, SpellTypes.Mending, SpellTypes.LightningBolt},
-            RaceDescription = "A small fox with surprisingly strong lightning magic.",
+            RaceDescription = "Kimber Vaile has appeared in different forms throughout different points of history on various different worlds. Some cultures have associated the pulchritudinous kitsune as a harbinger of ill omen. Others as a reaper of souls donning the form of a seductive kitsune. Others still, as a kindly kitsune watching over the weary and lost souls of the world, cupped within their protective paws. Though sighting the Kitsune is remarkably rare due to their elusive and aloof nature. At times the Kitsune is described as a slight, effeminate male, and other times, as a well endowed woman.\nThe details are never quite consistent, other than being seen as a Kitsune.\nKimber's motives in this world are hardly pious, more motivated by boredom and a hunger for something that may transcend that of fur and bone. Those who have seen Kimber's capabilities are few, and even fewer that are still present to speak of them. Kimber is not particularly powerful or resilient physically, however, Kimber's powers over magic are vast and considerable, especially so when drawing upon the power of the fallen. Their Soulrend when fully powered is said to be able to cut down anything, even those of a divine nature.",
         };
 
         Tatltuae = new RaceTraits()

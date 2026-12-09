@@ -296,7 +296,7 @@ public class HoveringTooltip : MonoBehaviour
                     case StatusEffectType.Weakness:
                         return $"Unit's stats are lowered by {effect.Duration}% for the rest of the battle.";
                     case StatusEffectType.Bolstered:
-                        return $"Unit's stats are boosted by {effect.Duration}% for the rest of the battle.";
+                        return $"Unit's stats are boosted by {effect.Duration}% of base stat plus {effect.Duration} for the rest of the battle.";
                     case StatusEffectType.Necrosis:
                         return $"Unit's healing is reduced by {effect.Strength * 25}% \nTurns Remaining: {effect.Duration}";
                     case StatusEffectType.Erosion:

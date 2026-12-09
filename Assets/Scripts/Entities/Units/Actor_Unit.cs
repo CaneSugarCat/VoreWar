@@ -2195,7 +2195,15 @@ public class Actor_Unit
             {
                 Unit.TraitBoosts.Incoming.MagicDamage *= 1.50f;
             }
-            damage *= attacker.Unit.TraitBoosts.Outgoing.MagicDamage * Unit.TraitBoosts.Incoming.MagicDamage * TagConditionChecker.ApplyTagEffect(attacker.Unit, Unit, UnitTagModifierEffect.MagicDamageMult);
+            if (spell.Id == "soulrend-strike" && attacker.Unit.LongBoosts.Souls >= 30)
+            {
+                if (Unit.GetStatusEffect(StatusEffectType.Respawns) != null)
+                {
+                    Unit.StatusEffects.Remove(Unit.GetStatusEffect(StatusEffectType.Respawns));
+                }                
+            }
+            if (spell.DamageType != DamageTypes.Fixed)
+                damage *= attacker.Unit.TraitBoosts.Outgoing.MagicDamage * Unit.TraitBoosts.Incoming.MagicDamage * TagConditionChecker.ApplyTagEffect(attacker.Unit, Unit, UnitTagModifierEffect.MagicDamageMult);
             if (attacker.Unit.HasTrait(Traits.Multifaceted) && attacker.Unit.IsHighestStat(Stat.Mind))
             {
                 damage += Unit.GetStat(Stat.Mind) * 0.1;
@@ -3231,16 +3239,16 @@ public class Actor_Unit
         int finalDamage = (int)modifiedDamage;
         if (finalDamage == 0)
             return true;
-
-        if (Unit.HasTrait(Traits.ManaBarrier) && Unit.ManaPct > 0.5)
+        if (damageType != DamageTypes.Fixed)
         {
-            int reduc_dmg = (int)((Unit.ManaPct - .5) * finalDamage);
-            if (Unit.SpendMana(reduc_dmg))
-                finalDamage -= reduc_dmg;
+            if (Unit.HasTrait(Traits.ManaBarrier) && Unit.ManaPct > 0.5)
+            {
+                int reduc_dmg = (int)((Unit.ManaPct - .5) * finalDamage);
+                if (Unit.SpendMana(reduc_dmg))
+                    finalDamage -= reduc_dmg;
+                finalDamage = Unit.DamageBarrier(finalDamage);
+            }
         }
-        if (damageType != DamageTypes.Mutual)//Prevents damage from flashing every unit.
-            UnitSprite.DisplayDamage(finalDamage, spellDamage);
-        finalDamage = Unit.DamageBarrier(finalDamage);
         if (damageType != DamageTypes.Mutual)//Prevents damage from flashing every unit.
             UnitSprite.DisplayDamage(finalDamage, spellDamage);
         SubtractHealth(finalDamage);

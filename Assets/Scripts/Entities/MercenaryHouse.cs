@@ -44,6 +44,9 @@ public class MercenaryHouse
         {
             if (race < Race.Selicia)
                 continue;
+            if (race == Race.Kimber) // Commissioner requested omisssion from merc house.
+                continue;
+            
             if (Config.World.GetValue($"Merc {race}") == false)
                 continue;
             if (raceQuantities[race] < 1)

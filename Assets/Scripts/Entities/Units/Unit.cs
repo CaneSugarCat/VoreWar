@@ -1035,7 +1035,7 @@ public class Unit
         else if (race == Race.Kimber)
         {
             FixedGear = false;
-            Items[0] = State.World.ItemRepository.GetSpecialItem(SpecialItems.KimberWeapon);
+            Items[0] = State.Rand.Next(2) == 0 ? State.World.ItemRepository.GetItem(1) : State.World.ItemRepository.GetItem(3);
         }
         else if (race == Race.Skapa)
         {
