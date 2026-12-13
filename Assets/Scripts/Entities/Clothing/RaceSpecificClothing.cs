@@ -1172,6 +1172,7 @@ class SuccubusDress : MainClothing
         DiscardUsesPalettes = true;
         Type = 233;
         OccupiesAllSlots = true;
+        femaleOnly = true;
         clothing1.YOffset = -32 * .625f;
         clothing2.YOffset = -32 * .625f;
 
@@ -1217,6 +1218,7 @@ class SuccubusLeotard : MainClothing
         DiscardUsesPalettes = true;
         Type = 234;
         OccupiesAllSlots = true;
+        femaleOnly = true;
         clothing1.YOffset = -32 * .625f;
         clothing2.YOffset = -32 * .625f;
         clothing3.YOffset = -32 * .625f;
@@ -1266,6 +1268,220 @@ class SuccubusLeotard : MainClothing
             clothing5.GetSprite = (s) => SpriteDictionary.SuccubusLeotard[21 + actor.Unit.BreastSize];
         else
             clothing5.GetSprite = null;
+        base.Configure(sprite, actor);
+    }
+}
+
+class ChippendaleOutfit : MainClothing
+{
+    public ChippendaleOutfit()
+    {
+        DiscardSprite = null;
+        coversBreasts = false;
+        OccupiesAllSlots = true;
+        maleOnly = true;
+        clothing1 = new SpriteExtraInfo(9, null, WhiteColored);
+        clothing2 = new SpriteExtraInfo(10, null, WhiteColored);
+        Type = 46901;
+        FixedColor = true;
+    }
+
+    public override void Configure(CompleteSprite sprite, Actor_Unit actor)
+    {
+        if (actor.IsUnbirthing || actor.IsAnalVoring)
+        {
+            clothing1.GetSprite = (s) => SpriteDictionary.IncubusClothes[11];
+        }
+        else if (actor.IsAttacking)
+        {
+            clothing1.GetSprite = (s) => SpriteDictionary.IncubusClothes[10];
+        }
+        else
+        {
+            clothing1.GetSprite = (s) => SpriteDictionary.IncubusClothes[9];
+        }
+
+        if (actor.Unit.DickSize > 1)
+        {
+            if (actor.Unit.DickSize > 5)
+                clothing2.GetSprite = (s) => SpriteDictionary.IncubusClothes[8];
+            else if (actor.Unit.DickSize > 3)
+                clothing2.GetSprite = (s) => SpriteDictionary.IncubusClothes[7];
+            else
+                clothing2.GetSprite = (s) => SpriteDictionary.IncubusClothes[6];
+        }
+        else clothing2.GetSprite = (s) => SpriteDictionary.IncubusClothes[5];
+
+        base.Configure(sprite, actor);
+    }
+}
+
+class JacketPants : MainClothing
+{
+    public JacketPants()
+    {
+        DiscardSprite = null;
+        coversBreasts = false;
+        OccupiesAllSlots = true;
+        maleOnly = true;
+        clothing1 = new SpriteExtraInfo(9, null, null);
+        clothing2 = new SpriteExtraInfo(14, null, null);
+        clothing3 = new SpriteExtraInfo(15, null, null);
+        clothing4 = new SpriteExtraInfo(9, null, WhiteColored);
+        clothing5 = new SpriteExtraInfo(14, null, WhiteColored);
+        clothing6 = new SpriteExtraInfo(15, null, WhiteColored);
+        clothing7 = new SpriteExtraInfo(10, null, null);
+        Type = 46902;
+        DiscardUsesPalettes = true;
+    }
+
+    public override void Configure(CompleteSprite sprite, Actor_Unit actor)
+    {
+        int spriteNum = actor.GetStomachSize();
+
+        if (actor.IsUnbirthing || actor.IsAnalVoring)
+        {
+            clothing1.GetSprite = (s) => SpriteDictionary.IncubusClothes[13];
+            clothing4.GetSprite = (s) => SpriteDictionary.IncubusClothes[15];
+            clothing3.GetSprite = (s) => SpriteDictionary.IncubusClothes[21];
+            clothing6.GetSprite = (s) => SpriteDictionary.IncubusClothes[24];
+        }
+        else if (actor.IsAttacking)
+        {
+            clothing1.GetSprite = (s) => SpriteDictionary.IncubusClothes[12];
+            clothing4.GetSprite = (s) => SpriteDictionary.IncubusClothes[14];
+            clothing3.GetSprite = (s) => SpriteDictionary.IncubusClothes[20];
+            clothing6.GetSprite = (s) => SpriteDictionary.IncubusClothes[23];
+        }
+        else
+        {
+            clothing1.GetSprite = (s) => SpriteDictionary.IncubusClothes[12];
+            clothing4.GetSprite = (s) => SpriteDictionary.IncubusClothes[14];
+            clothing3.GetSprite = (s) => SpriteDictionary.IncubusClothes[19];
+            clothing6.GetSprite = (s) => SpriteDictionary.IncubusClothes[22];
+        }
+
+        if (actor.Unit.DickSize > 1)
+        {
+            if (actor.Unit.DickSize > 5)
+                clothing7.GetSprite = (s) => SpriteDictionary.IncubusClothes[18];
+            else if (actor.Unit.DickSize > 3)
+                clothing7.GetSprite = (s) => SpriteDictionary.IncubusClothes[17];
+            else
+                clothing7.GetSprite = (s) => SpriteDictionary.IncubusClothes[16];
+        }
+        else clothing7.GetSprite = null;
+
+        // I have no clue how to do this fragment correctly tbh, might need some testing
+
+        if ((actor.HasBelly) && (spriteNum > 1))
+        {
+            if (actor.PredatorComponent.IsUnitOfSpecificationInPrey(Race.Selicia, true, PreyLocation.stomach) || actor.PredatorComponent.IsUnitOfSpecificationInPrey(Race.Selicia, false, PreyLocation.stomach))
+            {
+                clothing2.GetSprite = (s) => SpriteDictionary.IncubusClothes[32];
+                clothing5.GetSprite = (s) => SpriteDictionary.IncubusClothes[40];
+            }
+            else if (spriteNum > 13)
+            {
+                clothing2.GetSprite = (s) => SpriteDictionary.IncubusClothes[31];
+                clothing5.GetSprite = (s) => SpriteDictionary.IncubusClothes[39];
+            }
+            else if (spriteNum > 11)
+            {
+                clothing2.GetSprite = (s) => SpriteDictionary.IncubusClothes[30];
+                clothing5.GetSprite = (s) => SpriteDictionary.IncubusClothes[38];
+            }
+            else if (spriteNum > 9)
+            {
+                clothing2.GetSprite = (s) => SpriteDictionary.IncubusClothes[29];
+                clothing5.GetSprite = (s) => SpriteDictionary.IncubusClothes[37];
+            }
+            else if (spriteNum > 6)
+            {
+                clothing2.GetSprite = (s) => SpriteDictionary.IncubusClothes[28];
+                clothing5.GetSprite = (s) => SpriteDictionary.IncubusClothes[36];
+            }
+            else if (spriteNum > 3)
+            {
+                clothing2.GetSprite = (s) => SpriteDictionary.IncubusClothes[27];
+                clothing5.GetSprite = (s) => SpriteDictionary.IncubusClothes[35];
+            }
+            else
+            {
+                clothing2.GetSprite = (s) => SpriteDictionary.IncubusClothes[26];
+                clothing5.GetSprite = (s) => SpriteDictionary.IncubusClothes[34];
+            }
+        }
+        else
+        {
+            clothing2.GetSprite = (s) => SpriteDictionary.IncubusClothes[25];
+            clothing5.GetSprite = (s) => SpriteDictionary.IncubusClothes[33];
+        }
+
+        clothing1.GetPalette = (s) => ColorPaletteMap.GetPalette(ColorPaletteMap.SwapType.ClothingStrictRedKey, actor.Unit.ClothingColor2);
+        clothing2.GetPalette = (s) => ColorPaletteMap.GetPalette(ColorPaletteMap.SwapType.ClothingStrictRedKey, actor.Unit.ClothingColor);
+        clothing3.GetPalette = (s) => ColorPaletteMap.GetPalette(ColorPaletteMap.SwapType.ClothingStrictRedKey, actor.Unit.ClothingColor);
+        clothing7.GetPalette = (s) => ColorPaletteMap.GetPalette(ColorPaletteMap.SwapType.ClothingStrictRedKey, actor.Unit.ClothingColor2);
+        base.Configure(sprite, actor);
+    }
+}
+
+
+class IncubusGenericBot1 : MainClothing
+{
+    public IncubusGenericBot1()
+    {
+        DiscardSprite = State.GameManager.SpriteDictionary.BikiniBottom[12];
+        Type = 201;
+        clothing1 = new SpriteExtraInfo(9, null, null);
+        clothing2 = new SpriteExtraInfo(10, null, null);
+        maleOnly = true;
+        coversBreasts = false;
+        SwapedClothing = 0;
+        DiscardUsesPalettes = true;
+    }
+
+    public override void Configure(CompleteSprite sprite, Actor_Unit actor)
+    {
+        if (actor.Unit.DickSize > 2)
+        {
+            if (actor.Unit.DickSize > 4)
+                clothing2.GetSprite = (s) => SpriteDictionary.IncubusClothes[4];
+            else
+                clothing2.GetSprite = (s) => SpriteDictionary.IncubusClothes[3];
+        }
+        else clothing2.GetSprite = (s) => SpriteDictionary.IncubusClothes[2];
+
+        clothing1.GetPalette = (s) => ColorPaletteMap.GetPalette(ColorPaletteMap.SwapType.Clothing, actor.Unit.ClothingColor);
+        clothing2.GetPalette = (s) => ColorPaletteMap.GetPalette(ColorPaletteMap.SwapType.Clothing, actor.Unit.ClothingColor);
+
+        clothing1.GetSprite = (s) => SpriteDictionary.IncubusClothes[1];
+        base.Configure(sprite, actor);
+    }
+}
+
+
+class IncubusGenericBot2 : MainClothing
+{
+    public IncubusGenericBot2()
+    {
+        DiscardSprite = State.GameManager.SpriteDictionary.Loincloths[10];
+        Type = 200;
+        blocksDick = false;
+        inFrontOfDick = 10;
+        DiscardUsesPalettes = true;
+        SwapedClothing = 1;
+        maleOnly = true;
+        clothing1 = new SpriteExtraInfo(10, null, null);
+        coversBreasts = false;
+    }
+
+    public override void Configure(CompleteSprite sprite, Actor_Unit actor)
+    {
+
+        clothing1.GetSprite = (s) => SpriteDictionary.IncubusClothes[0];
+
+        clothing1.GetPalette = (s) => ColorPaletteMap.GetPalette(ColorPaletteMap.SwapType.Clothing, actor.Unit.ClothingColor);
         base.Configure(sprite, actor);
     }
 }
@@ -1459,6 +1675,10 @@ static class RaceSpecificClothing
     internal static Toga Toga = new Toga();
     internal static SuccubusDress SuccubusDress = new SuccubusDress();
     internal static SuccubusLeotard SuccubusLeotard = new SuccubusLeotard();
+    internal static JacketPants IncubusJacketPants = new JacketPants();
+    internal static ChippendaleOutfit IncubusChippendaleOutfit = new ChippendaleOutfit();
+    internal static IncubusGenericBot2 IncubusGenericBot2 = new IncubusGenericBot2();
+    internal static IncubusGenericBot1 IncubusGenericBot1 = new IncubusGenericBot1();
     internal static AabayxTopHighPriest AabayxTopHighPriest = new AabayxTopHighPriest();
     internal static AabayxPantsHighPriest AabayxPantsHighPriest = new AabayxPantsHighPriest();
 
@@ -1497,6 +1717,10 @@ static class RaceSpecificClothing
         Toga,
         SuccubusDress,
         SuccubusLeotard,
+        IncubusJacketPants,
+        IncubusChippendaleOutfit,
+        IncubusGenericBot1,
+        IncubusGenericBot2,
         AabayxTopHighPriest,
         AabayxPantsHighPriest,
     };

@@ -80,7 +80,7 @@ public class AssetBundleLoader
         SpriteDictionary.HumenPants = empireBundle.LoadAssetWithSubAssets<Sprite>("hu_men_pants");
         SpriteDictionary.HumenSkirt = empireBundle.LoadAssetWithSubAssets<Sprite>("hu_men_skirt");
         SpriteDictionary.AlrauneChristmas = empireBundle.LoadAssetWithSubAssets<Sprite>("alraunechristmas");
-        SpriteDictionary.ImpGobHat = empireBundle.LoadAssetWithSubAssets<Sprite>("ImpGobHat");
+        SpriteDictionary.ImpGobHat = empireBundle.LoadAssetWithSubAssets<Sprite>("impgob");
         SpriteDictionary.DeerLeaderClothes = empireBundle.LoadAssetWithSubAssets<Sprite>("DeerLeaderClothes");
         SpriteDictionary.Lizards = empireBundle.LoadAssetWithSubAssets<Sprite>("Lizards");
         SpriteDictionary.LizardsBooty = empireBundle.LoadAssetWithSubAssets<Sprite>("LizardsBooty");
@@ -144,6 +144,8 @@ public class AssetBundleLoader
         SpriteDictionary.Umbreon2 = empireBundle.LoadAssetWithSubAssets<Sprite>("AnthroUmbreon2");
         SpriteDictionary.Umbreon3 = empireBundle.LoadAssetWithSubAssets<Sprite>("AnthroUmbreon3");
         SpriteDictionary.Succubi = mercBundle.LoadAssetWithSubAssets<Sprite>("succubus").Concat(mercBundle.LoadAssetWithSubAssets<Sprite>("succ_sel")).ToArray();
+        SpriteDictionary.Incubus = mercBundle.LoadAssetWithSubAssets<Sprite>("IncubusBodies");
+        SpriteDictionary.IncubusClothes = mercBundle.LoadAssetWithSubAssets<Sprite>("IncubusClothes");
         SpriteDictionary.Alligators = mercBundle.LoadAssetWithSubAssets<Sprite>("AlligatorSprites");
         SpriteDictionary.Puca = mercBundle.LoadAssetWithSubAssets<Sprite>("Puca");
         SpriteDictionary.DewSprite = mercBundle.LoadAssetWithSubAssets<Sprite>("dew");

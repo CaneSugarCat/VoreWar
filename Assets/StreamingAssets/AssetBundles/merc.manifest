@@ -1,9 +1,9 @@
 ManifestFileVersion: 0
-CRC: 1638576018
+CRC: 885942734
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: 7d3ff2dd25368988231eb627dd8b1dde
+    Hash: d26b3eb4b1cfd40a1ad2ca7bc744019b
   TypeTreeHash:
     serializedVersion: 2
     Hash: ea5a42e0fd8ea905efa7aa926a3b8944
@@ -32,6 +32,7 @@ Assets:
 - Assets/Sprites/Units/succubus_dress.png
 - Assets/Sprites/Units/RwuMercenaries/RwuMercenariesMice.png
 - Assets/Sprites/Units/Hippos3.png
+- Assets/Sprites/Units/IncubusClothes.png
 - Assets/Sprites/Units/Vipers3.png
 - Assets/Sprites/Units/BadgersVoreWhite.png
 - Assets/Sprites/Units/dew.png
@@ -44,6 +45,7 @@ Assets:
 - Assets/Sprites/Units/Hippos.png
 - Assets/Sprites/Units/RenamonClothes3.png
 - Assets/Sprites/Units/OoviKatCustom.png
+- Assets/Sprites/Units/IncubusBodies.png
 - Assets/Sprites/Units/RwuMercenaries/RwuMercenariesLizard.png
 - Assets/Sprites/Units/tigeroutfit.png
 - Assets/Sprites/Units/Cockatrice3.png

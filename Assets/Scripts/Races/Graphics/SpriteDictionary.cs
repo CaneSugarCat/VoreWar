@@ -190,6 +190,8 @@ public class SpriteDictionary : MonoBehaviour
     public static Sprite[] Umbreon3;
 
     public static Sprite[] Succubi;
+    public static Sprite[] Incubus;
+    public static Sprite[] IncubusClothes;
     public static Sprite[] Alligators;
     public static Sprite[] Puca;
     public static Sprite[] DewSprite;
