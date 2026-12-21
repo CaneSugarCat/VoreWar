@@ -408,7 +408,7 @@ class Equines : DefaultRaceData
             }
             else
             {
-                if (Config.FurryGenitals)
+                if (!Config.FurryGenitals)
                     return SpritesBase[23];
                 else
                     return SpritesBase[24 + 2 * actor.Unit.DickSize];

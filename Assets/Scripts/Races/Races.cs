@@ -137,6 +137,8 @@
     static internal Cierihaka Cierihaka = new Cierihaka();
     static internal Zera Zera = new Zera();
     static internal Auri Aurilika = new Auri();
+    static internal Vyrnus Vyrnus = new Vyrnus();
+    static internal Brietta Brietta = new Brietta();
     static internal Erin Erin = new Erin();
     static internal Salix Salix = new Salix();
     static internal Bella Bella = new Bella();
@@ -331,6 +333,10 @@
                 return Avians;
             case Race.Auri:
                 return Aurilika;
+            case Race.Vyrnus:
+                return Vyrnus;
+            case Race.Brietta:
+                return Brietta;
             case Race.Catfish:
                 return Catfish;
             case Race.Raptor:

@@ -159,4 +159,6 @@
     Konane = 194,
     Cherub = 195,
     Seraph = 196,
+    Vyrnus = 197,
+    Brietta = 198,
 }

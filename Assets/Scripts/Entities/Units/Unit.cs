@@ -972,6 +972,16 @@ public class Unit
             FixedGear = true;
             Items[0] = State.World.ItemRepository.GetSpecialItem(SpecialItems.AurilikaWeapon);
         }
+        else if (race == Race.Vyrnus)
+        {
+            FixedGear = true;
+            Items[0] = State.World.ItemRepository.GetSpecialItem(SpecialItems.VyrnusWeapon);
+        }
+        else if (race == Race.Brietta)
+        {
+            FixedGear = true;
+            Items[0] = State.World.ItemRepository.GetSpecialItem(SpecialItems.BriettaWeapon);
+        }
         else if (race == Race.Salix)
         {
             FixedGear = true;

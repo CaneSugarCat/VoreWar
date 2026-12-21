@@ -115,6 +115,8 @@ public enum SpecialItems
     CherubWeapon,
     SeraphWeapon,
     RenamonWeapon,
+    VyrnusWeapon,
+    BriettaWeapon,
 }
 
 
@@ -347,6 +349,8 @@ public class ItemRepository
             new Weapon(name:"Cherubic Light", description:"The magical energy that forms Cherub's halo can be compressed into powerful beams of light.", cost:4, graphic:0, damage:7, range:8, accuracyModifier: 1f, omniWeapon:true, magicWeapon: true, lockedItem:true),
             new Weapon(name:"Seraphim Soulflame", description:"Seraph is capable of shaping magical energy into a flame that burns both body and soul.", cost:4, graphic:0, damage:9, range:8, accuracyModifier: 1f, omniWeapon:true, magicWeapon: true, lockedItem:true),
             new Weapon(name:"Digi-Palm", description:"Palms capable of delivering deadly strikes when empowered with spiritual energy.", cost:4, graphic:0, damage:4, range:1, lockedItem:true),
+            new Weapon(name:"Vyrnus Weapon", description:".", cost:4, graphic:0, damage:4, range:1, lockedItem:true),
+            new Weapon(name:"Brietta Weapon", description:".", cost:4, graphic:0, damage:4, range:1, lockedItem:true),
         };
 
 

@@ -272,6 +272,12 @@ public class AssetBundleLoader
         SpriteDictionary.Auri = specialmercBundle.LoadAssetWithSubAssets<Sprite>("Auri");
         SpriteDictionary.AuriHoliday = specialmercBundle.LoadAssetWithSubAssets<Sprite>("AuriXmasAddSheet");
         SpriteDictionary.AuriVore = specialmercBundle.LoadAssetWithSubAssets<Sprite>("AuriVore");
+        SpriteDictionary.VyrnusBody1 = specialmercBundle.LoadAssetWithSubAssets<Sprite>("VyrnusBody1");
+        SpriteDictionary.VyrnusBody2 = specialmercBundle.LoadAssetWithSubAssets<Sprite>("VyrnusBody2");
+        SpriteDictionary.VyrnusBellies = specialmercBundle.LoadAssetWithSubAssets<Sprite>("VyrnusBellies");
+        SpriteDictionary.BriettaBody = specialmercBundle.LoadAssetWithSubAssets<Sprite>("BriettaBody");
+        SpriteDictionary.BriettaClothes = specialmercBundle.LoadAssetWithSubAssets<Sprite>("BriettaClothes");
+        SpriteDictionary.BriettaRobe = specialmercBundle.LoadAssetWithSubAssets<Sprite>("BriettaRobe");
         SpriteDictionary.Erin = specialmercBundle.LoadAssetWithSubAssets<Sprite>("Erin");
         SpriteDictionary.Salix = specialmercBundle.LoadAssetWithSubAssets<Sprite>("Salix");
         SpriteDictionary.SalixVore = specialmercBundle.LoadAssetWithSubAssets<Sprite>("SalixVore");

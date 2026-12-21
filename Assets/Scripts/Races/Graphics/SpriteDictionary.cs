@@ -333,6 +333,12 @@ public class SpriteDictionary : MonoBehaviour
     public static Sprite[] Auri;
     public static Sprite[] AuriHoliday;
     public static Sprite[] AuriVore;
+    public static Sprite[] VyrnusBody1;
+    public static Sprite[] VyrnusBody2;
+    public static Sprite[] VyrnusBellies;
+    public static Sprite[] BriettaBody;
+    public static Sprite[] BriettaClothes;
+    public static Sprite[] BriettaRobe;
     public static Sprite[] Erin;
     public static Sprite[] Salix;
     public static Sprite[] SalixVore;

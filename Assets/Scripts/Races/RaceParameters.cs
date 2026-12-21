@@ -104,6 +104,8 @@ static class RaceParameters
     static readonly RaceTraits Cierihaka;
     static readonly RaceTraits Zera;
     static readonly RaceTraits Auri;
+    static readonly RaceTraits Vyrnus;
+    static readonly RaceTraits Brietta;
     static readonly RaceTraits Erin;
     static readonly RaceTraits Goodra;
     static readonly RaceTraits Whisp;
@@ -355,6 +357,10 @@ static class RaceParameters
                 return DewSprite;
             case Race.Auri:
                 return Auri;
+            case Race.Vyrnus:
+                return Vyrnus;
+            case Race.Brietta:
+                return Brietta;
             case Race.Erin:
                 return Erin;
             case Race.Goodra:
@@ -4713,7 +4719,6 @@ static class RaceParameters
                 Traits.Greedy,
                 Traits.Alacrity,
                 Traits.StunningStrike,
-                ///Traits., Special move trait goes here. Add two actions to this trait
             },
             RaceDescription = "A tall, purple, intense looking griffin. He seems to be a falcon and snow leopard mix. According to himself, Konane is a monk, having trained for years with a vore martial art monastery. After learning all he could he would duel everyone at said monastery, eventually consuming them all. Now he is a terrifyingly fast anthro griffin with immense capacity and powerful stunning punches. Now he is available to hire for a price, as long as there are numerous or large prey for Konane to match himself against. He seems to get uncomfortable and his stomach growls around draconic critters. The author of these notes would also like to convey how attractive he is, in no uncertain terms!",
         };
@@ -4789,6 +4794,62 @@ static class RaceParameters
             InnateSpells = new List<SpellTypes>()
             { SpellTypes.DivinitysEmbrace, SpellTypes.DivineNova, },
             RaceDescription = "The leader of the angelic beings that descended onto this world. Seraph has existed before recorded history and does not take lightly to troublemakers that disrupt the karmic balance of the world. Their arrival usually precedes a grand shift in the dynamics of a region, usually ending up with them leaving much fatter than they came.",
+        };
+
+        Vyrnus = new RaceTraits()
+        {
+            BodySize = 20,
+            StomachSize = 35,
+            FavoredStat = Stat.Mind,
+            HasTail = true,
+            AllowedVoreTypes = new List<VoreType> { VoreType.Oral, VoreType.Anal },
+            ExpMultiplier = 2f,
+            PowerAdjustment = 9f,
+            DeployCost = 2,
+            Upkeep = 21f,
+            RaceStats = new RaceStats()
+            {
+                Strength = new RaceStats.StatRange(4, 10),
+                Dexterity = new RaceStats.StatRange(4, 10),
+                Endurance = new RaceStats.StatRange(10, 15),
+                Mind = new RaceStats.StatRange(18, 25),
+                Will = new RaceStats.StatRange(18, 25),
+                Agility = new RaceStats.StatRange(8, 11),
+                Voracity = new RaceStats.StatRange(15, 20),
+                Stomach = new RaceStats.StatRange(12, 15),
+            },
+            RacialTraits = new List<Traits>()
+            {
+            },
+            RaceDescription = "",
+        };
+
+        Brietta = new RaceTraits()
+        {
+            BodySize = 20,
+            StomachSize = 35,
+            FavoredStat = Stat.Mind,
+            HasTail = true,
+            AllowedVoreTypes = new List<VoreType> { VoreType.Oral, VoreType.Anal },
+            ExpMultiplier = 2f,
+            PowerAdjustment = 9f,
+            DeployCost = 2,
+            Upkeep = 21f,
+            RaceStats = new RaceStats()
+            {
+                Strength = new RaceStats.StatRange(4, 10),
+                Dexterity = new RaceStats.StatRange(4, 10),
+                Endurance = new RaceStats.StatRange(10, 15),
+                Mind = new RaceStats.StatRange(18, 25),
+                Will = new RaceStats.StatRange(18, 25),
+                Agility = new RaceStats.StatRange(8, 11),
+                Voracity = new RaceStats.StatRange(15, 20),
+                Stomach = new RaceStats.StatRange(12, 15),
+            },
+            RacialTraits = new List<Traits>()
+            {
+            },
+            RaceDescription = "",
         };
     }
 }

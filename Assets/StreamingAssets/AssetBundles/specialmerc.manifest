@@ -1,9 +1,9 @@
 ManifestFileVersion: 0
-CRC: 3428515785
+CRC: 3155696543
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: cfe0f41e2732e0c9db67e774a1cafbdc
+    Hash: caeac8bc4e83e41fd2cd397fd4a74384
   TypeTreeHash:
     serializedVersion: 2
     Hash: ea5a42e0fd8ea905efa7aa926a3b8944
@@ -27,6 +27,7 @@ Assets:
 - Assets/Sprites/Units/zera/zerabel.png
 - Assets/Sprites/Units/Feit.png
 - Assets/Sprites/Units/RyanVore.png
+- Assets/Sprites/Units/Brietta/BriettaRobe.png
 - Assets/Sprites/Units/zera/2x3_bols.png
 - Assets/Sprites/Units/Salix.png
 - Assets/Sprites/Units/Ryan.png
@@ -48,6 +49,7 @@ Assets:
 - Assets/Sprites/Units/zoey_sel.png
 - Assets/Sprites/Units/Bella/BellaRobes1.png
 - Assets/Sprites/Units/selicia_in_taurus.png
+- Assets/Sprites/Units/Vyrnus/VyrnusBody2.png
 - Assets/Sprites/Units/Skapa.png
 - Assets/Sprites/Units/Bella/BellaBody1.png
 - Assets/Sprites/Units/zera/2x2_bols.png
@@ -57,12 +59,14 @@ Assets:
 - Assets/Sprites/Units/SalixGen.png
 - Assets/Sprites/Units/Singularity2.png
 - Assets/Sprites/Units/Kimber/KimberBody.png
+- Assets/Sprites/Units/Vyrnus/VyrnusBellies.png
 - Assets/Sprites/Units/Olivia.png
 - Assets/Sprites/Units/Selicia.png
 - Assets/Sprites/Units/Bella/BellaBody2.png
 - Assets/Sprites/Units/Cierihaka.png
 - Assets/Sprites/Units/SalixVore.png
 - Assets/Sprites/Units/Cherub/Cherub.png
+- Assets/Sprites/Units/Vyrnus/VyrnusBody1.png
 - Assets/Sprites/Units/Bella/BellaHead1.png
 - Assets/Sprites/Units/Asura.png
 - Assets/Sprites/Units/Bella/BellaHead2.png
@@ -72,4 +76,6 @@ Assets:
 - Assets/Sprites/Units/Bella/BellaArm1.png
 - Assets/Sprites/Units/DRACO.png
 - Assets/Sprites/Units/AuriVore.png
+- Assets/Sprites/Units/Brietta/BriettaBody.png
+- Assets/Sprites/Units/Brietta/BriettaClothes.png
 Dependencies: []

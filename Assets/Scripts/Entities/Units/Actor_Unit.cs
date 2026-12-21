@@ -17,6 +17,7 @@ public class Actor_Unit
         RangeAttacking,
         MeleeAttacking,
         CastingSpell,
+        CastingVoreSpell,
         OralVore,
         CockVore,
         TailVore,
@@ -36,6 +37,7 @@ public class Actor_Unit
         Rubbed,
         Injured,
         Hurt,
+        Burp,
         SpecialAttack,
         IdleAnimation,
     }
@@ -504,9 +506,9 @@ public class Actor_Unit
         animationUpdateTime = 1.5F;
     }
 
-    public void SetBurpMode()
+    public void SetBurpMode(bool useOV = true)
     {
-        Mode = DisplayMode.OralVore;
+        Mode = useOV ? DisplayMode.OralVore : DisplayMode.Burp;
         animationUpdateTime = 1;
     }
 
@@ -592,6 +594,12 @@ public class Actor_Unit
     public void SetCastingMode(float timemult = 1f)
     {
         Mode = DisplayMode.CastingSpell;
+        animationUpdateTime = 1.0f * timemult;
+    }
+
+    public void SetVoreCastingMode(float timemult = 1f)
+    {
+        Mode = DisplayMode.CastingVoreSpell;
         animationUpdateTime = 1.0f * timemult;
     }
     public int CheckAnimationFrame()
@@ -799,6 +807,7 @@ public class Actor_Unit
     public bool IsRangeAttacking => Mode == DisplayMode.RangeAttacking;
     public bool IsMeleeAttacking => Mode == DisplayMode.MeleeAttacking;
     public bool IsCastingSpell=> Mode == DisplayMode.CastingSpell;
+    public bool IsCastingVoreSpell=> Mode == DisplayMode.CastingVoreSpell;
 
     /// <summary>
     /// This one Covers all forms of consuming
@@ -824,6 +833,7 @@ public class Actor_Unit
     public bool IsRubbing => Mode == DisplayMode.Rubbing;
     public bool IsBeingRubbed => Mode == DisplayMode.Rubbed;
     public bool IsBeingHurt => Mode == DisplayMode.Hurt;
+    public bool IsBurping => Mode == DisplayMode.Burp;
     [OdinSerialize]
     public List<int> sidesAttackedThisBattle { get; set; }
 
@@ -3512,6 +3522,7 @@ public class Actor_Unit
             return false;
         Unit.GiveExp(1);
         OnSpellCast(spell, target?.Position);
+        SetCastingMode();
         //if (target != null && target.DefendSpellCheck(spell, this, out float chance) == false)
         //    return false;
 
@@ -3560,6 +3571,7 @@ public class Actor_Unit
         if (Unit.SpendMana(spell.ManaCost) == false && spell.IsFree != true)
             return;
         OnSpellCast(spell, target?.Position);
+        SetVoreCastingMode();
         State.GameManager.SoundManager.PlaySpellCast(spell, this);
         if (target != null)
         {
@@ -3608,7 +3620,7 @@ public class Actor_Unit
             return;
         State.GameManager.SoundManager.PlaySpellCast(spell, this);
         OnSpellCast(spell, target == null ? targetArea : target.Position);
-
+        SetVoreCastingMode();
         if (Unit.Race == Race.Kimber)
         {
             if (spell.Id == "soulrend-strike")
