@@ -126,7 +126,6 @@ class CompleteSprite
                 }
             }
         }
-
     }
 
     public SpriteContainer GetSpriteOfType(SpriteType spriteType)

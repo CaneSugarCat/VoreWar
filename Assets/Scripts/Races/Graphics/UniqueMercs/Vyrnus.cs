@@ -41,6 +41,7 @@ class Vyrnus : BlankSlate
         BodyAccent7 = new SpriteExtraInfo(6, BodyAccentSprite7, WhiteColored); // Back Glowscales
         BodyAccent8 = new SpriteExtraInfo(9, BodyAccentSprite8, WhiteColored); // Throat
         clothingColors = 0;
+        WholeBodyOffset = new Vector2(100 * .625f, 100 * .625f);        
     }
 
     internal override int BreastSizes => 5;
@@ -235,8 +236,8 @@ class Vyrnus : BlankSlate
 
     protected override Sprite BodyAccentSprite(Actor_Unit actor)
     {
-        if (bodyState == BodyState.Normal && !actor.HasBelly)
-            return BodySprites[28];
+        if (bodyState == BodyState.Normal)
+            return BodySprites[27];
         return null;
     }
 
@@ -302,8 +303,8 @@ class Vyrnus : BlankSlate
 
     protected override Sprite BodyAccentSprite4(Actor_Unit actor)
     {
-        if (bodyState == BodyState.Normal)
-            return BodySprites[27];
+        if (bodyState == BodyState.Normal && !actor.HasBelly)
+            return BodySprites[28];
         return null;
     }
 
